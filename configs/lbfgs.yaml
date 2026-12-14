@@ -1,0 +1,34 @@
+# L-BFGS with and without a line search, on both problems.
+# Run fig5, fig6, lm_wide_step, precond_sgd and emulators first: the figure ranks them all.
+#
+#   lorenzderby run configs/lbfgs.yaml
+
+experiment: lbfgs
+
+n_experiments: 100
+targets: [1.0, 1.1, 1.2]
+reliable: 0.9
+results_dir: results
+
+problems: [const, grid]
+max_iterations: {const: 100, grid: 150}
+history: 10                   # curvature pairs kept
+run_cap: {const: null, grid: 6000}   # cap on forward runs per experiment
+v_bound: 50.0                 # |v| beyond this = diverged (fixed-step implementation)
+
+# Settings tried per problem. step: finite-difference step h (whitened units)
+# of the gradient, or of the frozen Jacobian. learning_rate: step length of the
+# fixed-step implementation (null with a line search). directions: k.
+settings:
+  const:
+    - {implementation: scipy, gradient: fd, step: [0.125, 0.5, 1.0], learning_rate: null, directions: 0}
+    - {implementation: scipy, gradient: jacobian, step: [2.0, 8.0], learning_rate: null, directions: 0}
+    - {implementation: fixed, gradient: fd, step: [0.125, 0.5, 1.0], learning_rate: [0.3, 0.5, 1.0], directions: 0}
+    - {implementation: fixed, gradient: jacobian, step: [2.0, 8.0], learning_rate: [0.3, 0.5, 1.0], directions: 0}
+  grid:
+    - {implementation: scipy, gradient: fd, step: [0.3, 1.0], learning_rate: null, directions: 0}
+    - {implementation: scipy, gradient: random, step: 0.3, learning_rate: null, directions: 20}
+    - {implementation: scipy, gradient: jacobian, step: [6.0, 12.0], learning_rate: null, directions: 0}
+    - {implementation: fixed, gradient: fd, step: [0.3, 1.0], learning_rate: [0.1, 0.3, 0.5, 1.0], directions: 0}
+    - {implementation: fixed, gradient: random, step: 0.3, learning_rate: [0.1, 0.3, 0.5, 1.0], directions: 20}
+    - {implementation: fixed, gradient: jacobian, step: [6.0, 12.0], learning_rate: [0.1, 0.3, 0.5, 1.0], directions: 0}

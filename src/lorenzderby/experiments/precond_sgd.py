@@ -214,9 +214,9 @@ def ranking_rows(settings: Settings, results: dict, prob: str, target: float) ->
         target: Target RMSE.
 
     Returns:
-        ``(label, summary, colour)`` for the Jacobian-gradient variant.
+        ``(label, summary, colour)`` for each variant at its tuned setting.
     """
-    return [("Precond. SGD (Jacobian)", best(settings, results, prob, "jacobian", target), INK)]
+    return [(LABELS[v], best(settings, results, prob, v, target), INK) for v in VARIANTS]
 
 
 def setting_label(cfg: tuple) -> str:

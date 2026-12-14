@@ -1,0 +1,30 @@
+# Emulate the model's statistics, then optimise the emulator, on both problems.
+# Run fig5, fig6, lm_wide_step and precond_sgd first: the figure compares against them.
+#
+#   lorenzderby run configs/emulators.yaml
+
+experiment: emulators
+
+n_experiments: 100
+targets: [1.0, 1.1, 1.2]
+reliable: 0.9
+results_dir: results
+
+problems: [const, grid]
+max_rounds: 40                # rounds of fitting and minimising per experiment
+sigma_local: 0.5              # spread of the optional extra runs around the minimiser
+symmetric_window: 4           # the symmetric emulator sees forcings l-4 .. l+4
+adam: {steps: 3000, learning_rate: 0.05}   # the "adam" inner optimizer
+
+# Settings tried per problem. n0: forward runs at prior draws before the first
+# fit. extra_runs: runs added around the minimiser each round. inner: gn
+# (Gauss-Newton on the emulator) or adam.
+settings:
+  const:
+    - {emulator: [gp, linear], n0: [2, 3, 5, 8], extra_runs: 0, inner: gn}
+    - {emulator: gp, n0: 3, extra_runs: 0, inner: adam}
+  grid:
+    - {emulator: [gp, linear], n0: [20, 41, 60, 80, 120], extra_runs: [0, 10], inner: gn}
+    - {emulator: symmetric, n0: [1, 2, 3, 5, 10, 20], extra_runs: 0, inner: gn}
+    - {emulator: gp, n0: 80, extra_runs: 0, inner: adam}
+    - {emulator: symmetric, n0: 3, extra_runs: 0, inner: adam}

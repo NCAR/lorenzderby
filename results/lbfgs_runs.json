@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "experiment": "lbfgs",
+  "settings": {
+    "experiment": "lbfgs",
+    "n_experiments": 100,
+    "targets": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "reliable": 0.9,
+    "results_dir": "results",
+    "problems": [
+      "const",
+      "grid"
+    ],
+    "max_iterations": {
+      "const": 100,
+      "grid": 150
+    },
+    "history": 10,
+    "run_cap": {
+      "const": null,
+      "grid": 6000
+    },
+    "v_bound": 50.0,
+    "settings": {
+      "const": [
+        {
+          "implementation": "scipy",
+          "gradient": "fd",
+          "step": [
+            0.125,
+            0.5,
+            1.0
+          ],
+          "learning_rate": null,
+          "directions": 0
+        },
+        {
+          "implementation": "scipy",
+          "gradient": "jacobian",
+          "step": [
+            2.0,
+            8.0
+          ],
+          "learning_rate": null,
+          "directions": 0
+        },
+        {
+          "implementation": "fixed",
+          "gradient": "fd",
+          "step": [
+            0.125,
+            0.5,
+            1.0
+          ],
+          "learning_rate": [
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 0
+        },
+        {
+          "implementation": "fixed",
+          "gradient": "jacobian",
+          "step": [
+            2.0,
+            8.0
+          ],
+          "learning_rate": [
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 0
+        }
+      ],
+      "grid": [
+        {
+          "implementation": "scipy",
+          "gradient": "fd",
+          "step": [
+            0.3,
+            1.0
+          ],
+          "learning_rate": null,
+          "directions": 0
+        },
+        {
+          "implementation": "scipy",
+          "gradient": "random",
+          "step": 0.3,
+          "learning_rate": null,
+          "directions": 20
+        },
+        {
+          "implementation": "scipy",
+          "gradient": "jacobian",
+          "step": [
+            6.0,
+            12.0
+          ],
+          "learning_rate": null,
+          "directions": 0
+        },
+        {
+          "implementation": "fixed",
+          "gradient": "fd",
+          "step": [
+            0.3,
+            1.0
+          ],
+          "learning_rate": [
+            0.1,
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 0
+        },
+        {
+          "implementation": "fixed",
+          "gradient": "random",
+          "step": 0.3,
+          "learning_rate": [
+            0.1,
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 20
+        },
+        {
+          "implementation": "fixed",
+          "gradient": "jacobian",
+          "step": [
+            6.0,
+            12.0
+          ],
+          "learning_rate": [
+            0.1,
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 0
+        }
+      ]
+    }
+  },
+  "groups": {
+    "const": {
+      "key_fields": [
+        "implementation",
+        "gradient",
+        "step",
+        "learning_rate",
+        "directions",
+        "seed"
+      ],
+      "runs": 2000,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "end": "scalar",
+        "rmse": "ragged",
+        "runs_at": "ragged",
+        "phi_end": "array"
+      }
+    },
+    "grid": {
+      "key_fields": [
+        "implementation",
+        "gradient",
+        "step",
+        "learning_rate",
+        "directions",
+        "seed"
+      ],
+      "runs": 2500,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "end": "scalar",
+        "rmse": "ragged",
+        "runs_at": "ragged",
+        "phi_end": "array"
+      }
+    }
+  }
+}

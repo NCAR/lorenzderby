@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "experiment": "emulators",
+  "settings": {
+    "experiment": "emulators",
+    "n_experiments": 100,
+    "targets": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "reliable": 0.9,
+    "results_dir": "results",
+    "problems": [
+      "const",
+      "grid"
+    ],
+    "max_rounds": 40,
+    "sigma_local": 0.5,
+    "symmetric_window": 4,
+    "adam": {
+      "steps": 3000,
+      "learning_rate": 0.05
+    },
+    "settings": {
+      "const": [
+        {
+          "emulator": [
+            "gp",
+            "linear"
+          ],
+          "n0": [
+            2,
+            3,
+            5,
+            8
+          ],
+          "extra_runs": 0,
+          "inner": "gn"
+        },
+        {
+          "emulator": "gp",
+          "n0": 3,
+          "extra_runs": 0,
+          "inner": "adam"
+        }
+      ],
+      "grid": [
+        {
+          "emulator": [
+            "gp",
+            "linear"
+          ],
+          "n0": [
+            20,
+            41,
+            60,
+            80,
+            120
+          ],
+          "extra_runs": [
+            0,
+            10
+          ],
+          "inner": "gn"
+        },
+        {
+          "emulator": "symmetric",
+          "n0": [
+            1,
+            2,
+            3,
+            5,
+            10,
+            20
+          ],
+          "extra_runs": 0,
+          "inner": "gn"
+        },
+        {
+          "emulator": "gp",
+          "n0": 80,
+          "extra_runs": 0,
+          "inner": "adam"
+        },
+        {
+          "emulator": "symmetric",
+          "n0": 3,
+          "extra_runs": 0,
+          "inner": "adam"
+        }
+      ]
+    }
+  },
+  "groups": {
+    "const": {
+      "key_fields": [
+        "emulator",
+        "n0",
+        "extra_runs",
+        "inner",
+        "seed"
+      ],
+      "runs": 900,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "rmse": "ragged",
+        "runs_at": "ragged",
+        "phi_end": "array"
+      }
+    },
+    "grid": {
+      "key_fields": [
+        "emulator",
+        "n0",
+        "extra_runs",
+        "inner",
+        "seed"
+      ],
+      "runs": 2800,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "rmse": "ragged",
+        "runs_at": "ragged",
+        "phi_end": "array"
+      }
+    }
+  }
+}

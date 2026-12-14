@@ -6,27 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
+from lorenzderby.plotting.ranking import tuned_others
 from lorenzderby.plotting.style import COLORS, GRID, MUTED, use_style
 from lorenzderby.problems import get_problem
-
-
-def tuned_others(results_dir: Path) -> tuple[dict, tuple[str, ...], tuple[str, ...]]:
-    """Summarise the methods of the ``fig5`` and ``fig6`` experiments.
-
-    Args:
-        results_dir: Directory holding the stored results of both experiments.
-
-    Returns:
-        ``{problem: {(method, target): summary}}`` with every method at its
-        tuned setting, the names of the ensemble methods, and the names of the
-        SGD-style optimizers.
-    """
-    from lorenzderby.experiments import fig5, fig6, load_results
-
-    s5, r5 = load_results("fig5", results_dir)
-    s6, r6 = load_results("fig6", results_dir)
-    others = {"const": fig5.summaries(s5, r5), "grid": fig6.summaries(s6, r6)}
-    return others, s5.eki_methods, s5.grad_methods
 
 
 def make_figure(settings, results: dict) -> Path:

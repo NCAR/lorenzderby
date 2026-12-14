@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from lorenzderby.plotting.lm_wide_step import tuned_others
+from lorenzderby.plotting.ranking import tuned_others
 from lorenzderby.plotting.style import COLORS, INK, MUTED, use_style
 from lorenzderby.problems import get_problem
 
