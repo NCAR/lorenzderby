@@ -1,0 +1,46 @@
+# Figure 6 of Gjini et al. (2026) with SGD-style optimizers added.
+# 40 unknowns: the forcing at each grid point of Lorenz-96.
+#
+#   lorenzderby run configs/fig6.yaml      (about 100 minutes on 14 cores)
+
+experiment: fig6
+
+n_experiments: 100            # random experiments, seeds 0 .. n-1
+targets: [1.0, 1.1, 1.2]      # target RMSEs (Eq. 36 of the paper)
+reliable: 0.9                 # success rate a tuned setting should reach
+max_iterations: 150           # as in the paper's code for this problem
+results_dir: results
+
+ensemble:
+  methods: [TEKI, ETKI, UKI, IEKF]
+  # Ensemble sizes scanned, as in the paper's code. UKI uses 2 * 40 + 1 sigma points.
+  sizes:
+    TEKI: {start: 60, stop: 200, step: 5}
+    ETKI: {start: 45, stop: 200, step: 5}
+    IEKF: {start: 45, stop: 200, step: 5}
+    UKI: [81]
+
+optimizers:
+  methods: [SGD, SGD+mom, Adam, AdamW]
+  momentum: 0.9
+  adam_betas: [0.9, 0.999]
+  adam_eps: 1.0e-8
+  # torch default. The prior-matched value 1.0 used for the one-unknown problem
+  # stalls near RMSE 2 here (pilot runs).
+  adamw_decay: 0.01
+  # Grids narrowed after screening a wider one on the first 20 experiments: SGD
+  # at 2e-3 diverged, Adam/AdamW at 0.5 were slower at every k, SGD+mom at 3e-4
+  # was unstable, and k = 5 was too noisy to reach RMSE 1 within the iteration cap.
+  learning_rates:
+    SGD: [1.0e-3, 1.5e-3]
+    SGD+mom: [1.0e-4, 2.0e-4]
+    Adam: [0.2, 0.3]
+    AdamW: [0.2, 0.3]
+
+gradient:
+  directions: [10, 20]        # random directions per gradient (2 runs each)
+  step: 0.3                   # finite-difference step per whitened coordinate
+  exact_methods: [SGD, Adam]  # optimizers also run on the exact (adjoint) gradient
+  exact_cost: 3               # an adjoint gradient costs about 3 forward runs
+
+v_bound: 50.0                 # |v| beyond this = diverged

@@ -1,0 +1,18 @@
+lorenzderby
+Copyright 2026 University Corporation for Atmospheric Research
+
+This product was developed at the NSF National Center for Atmospheric Research,
+which is managed by the University Corporation for Atmospheric Research.
+
+Third-party code used at run time, not redistributed here
+---------------------------------------------------------
+The Lorenz-96 forward models, the test-problem data, and the TEKI, ETKI, UKI
+and IEKF implementations come from
+
+    Rebecca Gjini, "rgjini/the-eki-race: v0.1.1", Zenodo,
+    https://zenodo.org/records/20187444 (CC BY 4.0),
+
+the code accompanying Gjini et al. (2026), "The Ensemble Kalman Inversion
+Race", Journal of Advances in Modeling Earth Systems,
+doi:10.1029/2025MS005629. lorenzderby downloads that archive on first use and
+imports it unmodified; no part of it is included in this repository.

@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "experiment": "fig5",
+  "settings": {
+    "experiment": "fig5",
+    "n_experiments": 100,
+    "targets": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "max_iterations": 100,
+    "results_dir": "results",
+    "ensemble": {
+      "methods": [
+        "TEKI",
+        "ETKI",
+        "UKI",
+        "IEKF"
+      ],
+      "sizes": {
+        "start": 2,
+        "stop": 30,
+        "step": 2
+      }
+    },
+    "optimizers": {
+      "methods": [
+        "SGD",
+        "SGD+mom",
+        "Adam",
+        "AdamW"
+      ],
+      "momentum": 0.9,
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "adamw_decay": 1.0,
+      "learning_rates": {
+        "SGD": [
+          0.0001,
+          0.0002,
+          0.0004,
+          0.0006,
+          0.0008,
+          0.001,
+          0.0013,
+          0.0016
+        ],
+        "SGD+mom": [
+          1e-05,
+          2e-05,
+          5e-05,
+          0.0001,
+          0.0002,
+          0.0004,
+          0.0008
+        ],
+        "Adam": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.8,
+          1.6
+        ],
+        "AdamW": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.8,
+          1.6
+        ]
+      }
+    },
+    "gradient": {
+      "half_width": 0.5,
+      "sweep": [
+        1e-06,
+        0.001,
+        0.01,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "noise_scale": 100000000.0,
+      "noise_methods": [
+        "Adam",
+        "AdamW"
+      ]
+    },
+    "v_bound": 25.0
+  },
+  "groups": {
+    "eki": {
+      "key_fields": [
+        "method",
+        "target",
+        "ensemble_size",
+        "seed"
+      ],
+      "runs": 12900,
+      "fields": {
+        "runs": "scalar",
+        "reached": "scalar",
+        "phi": "scalar"
+      }
+    },
+    "lm": {
+      "key_fields": [
+        "seed"
+      ],
+      "runs": 100,
+      "fields": {
+        "phi0": "scalar",
+        "phi": "scalar",
+        "nfev": "scalar",
+        "rmse": "scalar"
+      }
+    },
+    "grad": {
+      "key_fields": [
+        "optimizer",
+        "learning_rate",
+        "gradient",
+        "seed"
+      ],
+      "runs": 30400,
+      "fields": {
+        "phi": "ragged",
+        "rmse": "ragged",
+        "diverged": "scalar"
+      }
+    }
+  }
+}

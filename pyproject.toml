@@ -1,0 +1,84 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lorenzderby"
+version = "0.1.0"
+description = "Optimizer races on the Lorenz-96 inverse problems of Gjini et al. (2026): ensemble Kalman inversion against gradient, quasi-Newton, emulator and shadowing methods"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "David John Gagne" }]
+keywords = ["Lorenz-96", "ensemble Kalman inversion", "optimization", "inverse problems"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "numba>=0.59",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pytest>=8.0", "pre-commit>=3.5"]
+docs = ["sphinx>=7.0", "furo>=2024.1.29"]
+
+[project.scripts]
+lorenzderby = "lorenzderby.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lorenzderby"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "configs", "tests", "docs", "LICENSE", "NOTICE", "README.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["the-eki-race", "docs/_build"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import order
+    "D",   # docstrings
+    "UP",  # modern syntax
+    "B",   # likely bugs
+    "SIM", # simplifications
+    "NPY", # NumPy usage
+    "RUF", # ruff's own checks
+]
+ignore = [
+    # The reference code of Gjini et al. draws from NumPy's global random state,
+    # so experiments are seeded with np.random.seed and must draw from it too.
+    "NPY002",
+    # Greek letters, en dashes and multiplication signs in docstrings and labels.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"docs/conf.py" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "reference: needs the Gjini et al. reference code (downloaded from Zenodo on first use)",
+    "slow: takes more than a few seconds",
+]

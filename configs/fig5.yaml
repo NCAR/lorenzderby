@@ -1,0 +1,42 @@
+# Figure 5 of Gjini et al. (2026) with SGD-style optimizers added.
+# One unknown: the constant forcing of Lorenz-96.
+#
+#   lorenzderby run configs/fig5.yaml      (about 4 minutes on 14 cores)
+
+experiment: fig5
+
+n_experiments: 100            # random experiments, seeds 0 .. n-1
+targets: [1.0, 1.1, 1.2]      # target RMSEs (Eq. 36 of the paper)
+max_iterations: 100           # as in the paper's code for this problem
+results_dir: results
+
+ensemble:
+  methods: [TEKI, ETKI, UKI, IEKF]
+  # Ensemble sizes searched for TEKI, ETKI and IEKF (UKI always uses 3 sigma
+  # points here). The paper's criterion picks the best: fewest runs on average.
+  sizes: {start: 2, stop: 30, step: 2}
+
+optimizers:
+  methods: [SGD, SGD+mom, Adam, AdamW]
+  momentum: 0.9
+  adam_betas: [0.9, 0.999]
+  adam_eps: 1.0e-8
+  # AdamW: decoupled decay toward the prior mean; 1.0 is the prior precision
+  # in whitened units.
+  adamw_decay: 1.0
+  # Learning rates (whitened units) searched per optimizer.
+  learning_rates:
+    SGD: [1.0e-4, 2.0e-4, 4.0e-4, 6.0e-4, 8.0e-4, 1.0e-3, 1.3e-3, 1.6e-3]
+    SGD+mom: [1.0e-5, 2.0e-5, 5.0e-5, 1.0e-4, 2.0e-4, 4.0e-4, 8.0e-4]
+    Adam: [0.02, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6]
+    AdamW: [0.02, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6]
+
+gradient:
+  half_width: 0.5             # finite-difference half-width (forcing units), panels (a)-(e)
+  sweep: [1.0e-6, 1.0e-3, 1.0e-2, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0]   # panel (f)
+  # Control: random draws in place of a gradient, as large as typical exact
+  # gradients. Adam's step does not depend on the gradient's scale.
+  noise_scale: 1.0e+8
+  noise_methods: [Adam, AdamW]
+
+v_bound: 25.0                 # |v| beyond this (forcing outside [-90, 110]) = diverged
