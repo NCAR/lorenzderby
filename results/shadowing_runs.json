@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "experiment": "shadowing",
+  "settings": {
+    "experiment": "shadowing",
+    "n_experiments": 100,
+    "targets": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "reliable": 0.9,
+    "results_dir": "results",
+    "problems": [
+      "const",
+      "grid"
+    ],
+    "max_iterations": {
+      "const": 100,
+      "grid": 150
+    },
+    "adamw_decay": {
+      "const": 1.0,
+      "grid": 0.01
+    },
+    "v_bound": 50.0,
+    "learning_rates": {
+      "const": {
+        "SGD": [
+          0.0006,
+          0.001,
+          0.0013
+        ],
+        "SGD+mom": [
+          0.0001,
+          0.0002
+        ],
+        "Adam": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "AdamW": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "GN": [
+          0.5,
+          0.7,
+          1.0
+        ],
+        "GN-frozen": [
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "grid": {
+        "SGD": [
+          0.001,
+          0.0015
+        ],
+        "SGD+mom": [
+          5e-05,
+          0.0001
+        ],
+        "Adam": [
+          0.05,
+          0.1
+        ],
+        "AdamW": [
+          0.05,
+          0.1
+        ],
+        "GN": [
+          0.3,
+          0.5,
+          1.0
+        ],
+        "GN-frozen": [
+          0.3,
+          0.5
+        ]
+      }
+    },
+    "check": {
+      "reference_pairs": 60,
+      "reference_step": 0.5,
+      "estimates": 8,
+      "directions": 20,
+      "direction_step": 0.3,
+      "wide_step": 12.0
+    }
+  },
+  "groups": {
+    "const": {
+      "key_fields": [
+        "method",
+        "learning_rate",
+        "seed"
+      ],
+      "runs": 1700,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "n_adj": "scalar",
+        "n_tan": "scalar",
+        "diverged": "scalar",
+        "rmse": "ragged",
+        "phi_end": "array"
+      }
+    },
+    "grid": {
+      "key_fields": [
+        "method",
+        "learning_rate",
+        "seed"
+      ],
+      "runs": 1300,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "n_adj": "scalar",
+        "n_tan": "scalar",
+        "diverged": "scalar",
+        "rmse": "ragged",
+        "phi_end": "array"
+      }
+    }
+  }
+}

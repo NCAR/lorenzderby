@@ -1,0 +1,47 @@
+# Optimizers driven by least-squares shadowing (LSS) gradients, on both problems.
+# Run fig5, fig6, lm_wide_step, precond_sgd, emulators and lbfgs first: the
+# figure ranks them all.
+#
+#   lorenzderby run configs/shadowing.yaml
+
+experiment: shadowing
+
+n_experiments: 100
+targets: [1.0, 1.1, 1.2]
+reliable: 0.9
+results_dir: results
+
+problems: [const, grid]
+max_iterations: {const: 100, grid: 150}
+adamw_decay: {const: 1.0, grid: 0.01}   # as in the fig5 and fig6 experiments
+v_bound: 50.0                 # |v| beyond this = diverged
+
+# Learning rates tried per problem and method. GN: damped Gauss-Newton with a
+# fresh LSS Jacobian every iteration; GN-frozen keeps the first one.
+learning_rates:
+  const:
+    SGD: [6.0e-4, 1.0e-3, 1.3e-3]
+    SGD+mom: [1.0e-4, 2.0e-4]
+    Adam: [0.1, 0.2, 0.4]
+    AdamW: [0.1, 0.2, 0.4]
+    GN: [0.5, 0.7, 1.0]
+    GN-frozen: [0.5, 0.7, 1.0]
+  # Adam at 0.2 and momentum SGD at 2e-4, the best values with random-direction
+  # gradients, overshoot into forcings below zero, where LSS fails.
+  grid:
+    SGD: [1.0e-3, 1.5e-3]
+    SGD+mom: [5.0e-5, 1.0e-4]
+    Adam: [0.05, 0.1]
+    AdamW: [0.05, 0.1]
+    GN: [0.3, 0.5, 1.0]
+    GN-frozen: [0.3, 0.5]
+
+# Verification of the gradients on the 40-unknown problem (done once, kept in
+# shadowing_check.json).
+check:
+  reference_pairs: 60         # run pairs averaged for the reference gradient
+  reference_step: 0.5         # its central-difference step
+  estimates: 8                # single-shot estimates compared with it
+  directions: 20              # k of the random-direction estimate
+  direction_step: 0.3         # and its step
+  wide_step: 12.0             # step of the wide finite-difference Jacobian
