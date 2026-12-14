@@ -146,7 +146,7 @@ def make_figure(settings, results: dict, target: float = 1.0) -> Path:
                     lw=0,
                     ms=7,
                     mew=1.5,
-                    label="this script, no taper or pooling",
+                    label="this package, no taper or pooling",
                 ),
                 Line2D([], [], color=INK, marker="s", lw=1.8, ms=6, label="localized"),
                 Line2D([], [], color=INK, marker="D", lw=1.8, ms=6, label="symmetry-pooled"),

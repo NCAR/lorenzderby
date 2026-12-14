@@ -64,9 +64,9 @@ from lorenzderby.problems import get_problem
 from lorenzderby.optimizers import Optimizer
 from lorenzderby.gradients.finite_difference import random_direction_gradient
 
-problem = get_problem("grid")            # 40 unknown forcings
+problem = get_problem("grid")  # 40 unknown forcings
 np.random.seed(0)
-v = np.random.normal(size=problem.n)     # a prior draw, in whitened units
+v = np.random.normal(size=problem.n)  # a prior draw, in whitened units
 adam = Optimizer("Adam", lr=0.2, weight_decay=0.01)
 for _ in range(50):
     v = adam.step(v, random_direction_gradient(problem.misfit, v, h=0.3, k=20))
@@ -82,9 +82,24 @@ sphinx-build -b html docs docs/_build/html
 ## Development
 
 ```bash
+pre-commit install            # run ruff on every commit
 ruff check . && ruff format --check .
-pytest
+pytest                        # unit and end-to-end tests
+pytest -m regression          # rerun stored optimizer runs, compare bit for bit
 ```
+
+Tests that need the reference code are skipped if it cannot be downloaded. The
+regression tests compare against runs made on one machine (see
+`tests/test_regression.py`); because the forward model is chaotic they only
+pass with the same platform and library versions, so they are not part of the
+default run.
+
+## Results in this repository
+
+`results/` holds the summary tables (CSV) and figures (PNG) of the eight
+experiments as run with the shipped configurations. The archives of the
+individual optimizer runs (`results/*_runs.npz`) are not tracked; `lorenzderby
+run` recreates them.
 
 ## License
 

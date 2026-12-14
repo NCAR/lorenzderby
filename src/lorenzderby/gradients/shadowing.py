@@ -4,7 +4,7 @@ The tangent or adjoint gradient of a long-time statistic of a chaotic model
 grows exponentially with the averaging time. Least-squares shadowing (Wang, Hu
 and Blonigan, J. Comput. Phys. 2014) replaces the initial-value tangent
 problem by a least-squares problem: among all tangent solutions along the
-trajectory it picks the one that stays bounded, the shadowing direction,
+trajectory it picks the one that stays bounded, the shadowing direction::
 
     minimise  sum_i |v_i|^2 + alpha^2 sum_i eta_i^2
     subject to (v_{i+1} - v_i) / dt = A_i (v_i + v_{i+1}) / 2 + df/dp + eta_i f_i,
