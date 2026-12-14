@@ -1,0 +1,31 @@
+problem,implementation,gradient,target_rmse,tuned_setting,success_pct,mean_runs,p05_runs,p95_runs,median_final_rmse,median_rms_err,how_runs_ended
+const,scipy,fd,1.0,h=0.5,95,12,4,24,1.09,0.11,solver stopped 5; target 95
+const,scipy,fd,1.1,h=0.5,99,8,1,13,1.09,0.17,solver stopped 5; target 95
+const,scipy,fd,1.2,h=1,99,6,1,10,1.09,0.30,solver stopped 10; target 90
+const,scipy,jacobian,1.0,h=8,95,5,3,9,1.09,0.13,solver stopped 5; target 95
+const,scipy,jacobian,1.1,h=2,99,4,1,5,1.08,0.15,solver stopped 7; target 93
+const,scipy,jacobian,1.2,h=2,99,4,1,5,1.08,0.20,solver stopped 7; target 93
+const,fixed,fd,1.0,h=0.5 lr=1,100,14,4,28,1.07,0.08,target 100
+const,fixed,fd,1.1,h=0.5 lr=1,100,9,1,13,1.07,0.18,target 100
+const,fixed,fd,1.2,h=0.5 lr=1,100,7,1,10,1.07,0.22,target 100
+const,fixed,jacobian,1.0,h=8 lr=1,99,6,3,11,1.07,0.10,diverged 1; target 99
+const,fixed,jacobian,1.1,h=8 lr=1,99,4,1,5,1.07,0.14,diverged 1; target 99
+const,fixed,jacobian,1.2,h=8 lr=1,99,3,1,4,1.07,0.19,diverged 1; target 99
+grid,scipy,fd,1.0,h=1,1,1683,810,2600,1.73,2.24,solver stopped 99; target 1
+grid,scipy,fd,1.1,h=1,2,1678,810,2592,1.73,2.24,solver stopped 99; target 1
+grid,scipy,fd,1.2,h=1,6,1643,810,2515,1.73,2.24,solver stopped 99; target 1
+grid,scipy,random,1.0,h=0.3 k=20,0,679,408,1109,3.71,4.38,solver stopped 100
+grid,scipy,random,1.1,h=0.3 k=20,0,679,408,1109,3.71,4.38,solver stopped 100
+grid,scipy,random,1.2,h=0.3 k=20,0,679,408,1109,3.71,4.38,solver stopped 100
+grid,scipy,jacobian,1.0,h=12,0,56,48,66,2.01,2.20,solver stopped 100
+grid,scipy,jacobian,1.1,h=12,0,56,48,66,2.01,2.20,solver stopped 100
+grid,scipy,jacobian,1.2,h=12,2,56,48,65,2.01,2.20,solver stopped 100
+grid,fixed,fd,1.0,h=1 lr=1,82,3826,1933,6075,1.09,1.19,budget 7; diverged 11; target 82
+grid,fixed,fd,1.1,h=1 lr=1,91,2623,1374,4217,1.09,1.34,budget 7; diverged 11; target 82
+grid,fixed,fd,1.2,h=1 lr=1,95,1994,1135,3241,1.09,1.49,budget 7; diverged 11; target 82
+grid,fixed,random,1.0,h=0.3 k=20 lr=1,20,3305,367,6027,2.30,3.73,budget 17; diverged 63; target 20
+grid,fixed,random,1.1,h=0.3 k=20 lr=1,33,2964,367,6027,2.30,3.20,budget 17; diverged 63; target 20
+grid,fixed,random,1.2,h=0.3 k=20 lr=1,46,2456,367,5871,2.30,2.16,budget 17; diverged 63; target 20
+grid,fixed,jacobian,1.0,h=6 lr=1,60,83,42,126,1.13,1.15,diverged 39; iteration cap 1; target 60
+grid,fixed,jacobian,1.1,h=6 lr=1,67,72,42,105,1.13,1.28,diverged 39; iteration cap 1; target 60
+grid,fixed,jacobian,1.2,h=6 lr=1,76,65,42,86,1.13,1.39,diverged 39; iteration cap 1; target 60

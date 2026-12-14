@@ -1,0 +1,268 @@
+problem,variant,target_rmse,tuned_setting,success_pct,mean_runs,p05_runs,p95_runs,diverged_pct,median_rms_err
+const,jacobian,1.0,hJ=0.3 lr=0.2,98,36,5,83,0,0.36
+const,jacobian,1.0,hJ=0.3 lr=0.3,99,26,6,58,0,0.32
+const,jacobian,1.0,hJ=0.3 lr=0.5,99,18,4,42,0,0.27
+const,jacobian,1.0,hJ=0.3 lr=0.7,99,14,4,35,0,0.26
+const,jacobian,1.0,hJ=0.3 lr=1,99,12,3,23,0,0.20
+const,jacobian,1.0,hJ=1 lr=0.2,99,16,3,25,0,0.27
+const,jacobian,1.0,hJ=1 lr=0.3,99,12,4,19,0,0.23
+const,jacobian,1.0,hJ=1 lr=0.5,99,9,3,13,0,0.18
+const,jacobian,1.0,hJ=1 lr=0.7,99,8,3,12,0,0.15
+const,jacobian,1.0,hJ=1 lr=1,99,6,3,9,0,0.11
+const,jacobian,1.0,hJ=2 lr=0.2,100,13,3,19,0,0.27
+const,jacobian,1.0,hJ=2 lr=0.3,100,9,3,15,0,0.23
+const,jacobian,1.0,hJ=2 lr=0.5,100,7,3,12,0,0.14
+const,jacobian,1.0,hJ=2 lr=0.7,100,6,3,11,0,0.10
+const,jacobian,1.0,hJ=2 lr=1,100,5,3,10,0,0.10
+const,jacobian,1.0,hJ=4 lr=0.2,100,12,3,20,0,0.22
+const,jacobian,1.0,hJ=4 lr=0.3,100,9,4,15,0,0.18
+const,jacobian,1.0,hJ=4 lr=0.5,100,7,3,11,0,0.12
+const,jacobian,1.0,hJ=4 lr=0.7,100,6,3,12,0,0.12
+const,jacobian,1.0,hJ=4 lr=1,100,6,3,11,0,0.10
+const,jacobian,1.0,hJ=6 lr=0.2,100,11,5,18,0,0.21
+const,jacobian,1.0,hJ=6 lr=0.3,100,9,3,15,0,0.17
+const,jacobian,1.0,hJ=6 lr=0.5,100,6,3,10,0,0.14
+const,jacobian,1.0,hJ=6 lr=0.7,100,5,3,9,0,0.08
+const,jacobian,1.0,hJ=6 lr=1,100,6,3,12,0,0.11
+const,jacobian,1.0,hJ=8 lr=0.2,100,10,5,17,0,0.24
+const,jacobian,1.0,hJ=8 lr=0.3,100,8,3,14,0,0.18
+const,jacobian,1.0,hJ=8 lr=0.5,100,6,3,12,0,0.10
+const,jacobian,1.0,hJ=8 lr=0.7,100,5,3,10,0,0.09
+const,jacobian,1.0,hJ=8 lr=1,100,6,3,11,0,0.14
+const,jacobian,1.0,hJ=12 lr=0.2,100,11,3,18,0,0.20
+const,jacobian,1.0,hJ=12 lr=0.3,100,8,3,13,0,0.17
+const,jacobian,1.0,hJ=12 lr=0.5,100,6,3,11,0,0.12
+const,jacobian,1.0,hJ=12 lr=0.7,100,5,3,10,0,0.10
+const,jacobian,1.0,hJ=12 lr=1,100,7,3,13,0,0.15
+const,jacobian,1.1,hJ=0.3 lr=0.2,99,28,2,69,0,0.55
+const,jacobian,1.1,hJ=0.3 lr=0.3,99,20,2,48,0,0.53
+const,jacobian,1.1,hJ=0.3 lr=0.5,99,14,2,31,0,0.48
+const,jacobian,1.1,hJ=0.3 lr=0.7,99,11,2,22,0,0.44
+const,jacobian,1.1,hJ=0.3 lr=1,99,9,2,18,0,0.38
+const,jacobian,1.1,hJ=1 lr=0.2,99,12,2,20,0,0.45
+const,jacobian,1.1,hJ=1 lr=0.3,99,9,2,14,0,0.43
+const,jacobian,1.1,hJ=1 lr=0.5,99,7,2,9,0,0.34
+const,jacobian,1.1,hJ=1 lr=0.7,99,6,2,8,0,0.29
+const,jacobian,1.1,hJ=1 lr=1,99,5,2,5,0,0.16
+const,jacobian,1.1,hJ=2 lr=0.2,100,10,2,15,0,0.45
+const,jacobian,1.1,hJ=2 lr=0.3,100,7,2,11,0,0.41
+const,jacobian,1.1,hJ=2 lr=0.5,100,5,2,7,0,0.30
+const,jacobian,1.1,hJ=2 lr=0.7,100,4,2,6,0,0.20
+const,jacobian,1.1,hJ=2 lr=1,100,3,2,5,0,0.17
+const,jacobian,1.1,hJ=4 lr=0.2,100,9,2,14,0,0.41
+const,jacobian,1.1,hJ=4 lr=0.3,100,7,2,10,0,0.36
+const,jacobian,1.1,hJ=4 lr=0.5,100,5,2,6,0,0.31
+const,jacobian,1.1,hJ=4 lr=0.7,100,4,2,5,0,0.20
+const,jacobian,1.1,hJ=4 lr=1,100,4,2,5,0,0.18
+const,jacobian,1.1,hJ=6 lr=0.2,100,9,2,13,0,0.39
+const,jacobian,1.1,hJ=6 lr=0.3,100,6,2,9,0,0.35
+const,jacobian,1.1,hJ=6 lr=0.5,100,5,2,6,0,0.26
+const,jacobian,1.1,hJ=6 lr=0.7,100,4,2,5,0,0.14
+const,jacobian,1.1,hJ=6 lr=1,100,4,2,6,0,0.18
+const,jacobian,1.1,hJ=8 lr=0.2,100,8,2,12,0,0.44
+const,jacobian,1.1,hJ=8 lr=0.3,100,6,2,9,0,0.33
+const,jacobian,1.1,hJ=8 lr=0.5,100,4,2,6,0,0.27
+const,jacobian,1.1,hJ=8 lr=0.7,100,4,2,5,0,0.14
+const,jacobian,1.1,hJ=8 lr=1,100,4,2,7,0,0.25
+const,jacobian,1.1,hJ=12 lr=0.2,100,8,2,12,0,0.39
+const,jacobian,1.1,hJ=12 lr=0.3,100,6,2,8,0,0.34
+const,jacobian,1.1,hJ=12 lr=0.5,100,4,2,6,0,0.25
+const,jacobian,1.1,hJ=12 lr=0.7,100,3,2,4,0,0.15
+const,jacobian,1.1,hJ=12 lr=1,100,5,2,8,0,0.27
+const,jacobian,1.2,hJ=0.3 lr=0.2,99,25,2,67,0,0.74
+const,jacobian,1.2,hJ=0.3 lr=0.3,99,18,2,43,0,0.70
+const,jacobian,1.2,hJ=0.3 lr=0.5,99,12,2,29,0,0.66
+const,jacobian,1.2,hJ=0.3 lr=0.7,99,9,2,20,0,0.67
+const,jacobian,1.2,hJ=0.3 lr=1,99,8,2,16,0,0.53
+const,jacobian,1.2,hJ=1 lr=0.2,99,11,2,17,0,0.66
+const,jacobian,1.2,hJ=1 lr=0.3,99,8,2,12,0,0.59
+const,jacobian,1.2,hJ=1 lr=0.5,99,6,2,8,0,0.54
+const,jacobian,1.2,hJ=1 lr=0.7,99,5,2,6,0,0.40
+const,jacobian,1.2,hJ=1 lr=1,99,4,2,4,0,0.31
+const,jacobian,1.2,hJ=2 lr=0.2,100,8,2,13,0,0.64
+const,jacobian,1.2,hJ=2 lr=0.3,100,6,2,9,0,0.57
+const,jacobian,1.2,hJ=2 lr=0.5,100,5,2,6,0,0.42
+const,jacobian,1.2,hJ=2 lr=0.7,100,4,2,5,0,0.36
+const,jacobian,1.2,hJ=2 lr=1,100,3,2,4,0,0.21
+const,jacobian,1.2,hJ=4 lr=0.2,100,8,2,12,0,0.60
+const,jacobian,1.2,hJ=4 lr=0.3,100,6,2,8,0,0.55
+const,jacobian,1.2,hJ=4 lr=0.5,100,4,2,6,0,0.41
+const,jacobian,1.2,hJ=4 lr=0.7,100,3,2,4,0,0.32
+const,jacobian,1.2,hJ=4 lr=1,100,3,2,4,0,0.33
+const,jacobian,1.2,hJ=6 lr=0.2,100,7,2,11,0,0.58
+const,jacobian,1.2,hJ=6 lr=0.3,100,5,2,8,0,0.52
+const,jacobian,1.2,hJ=6 lr=0.5,100,4,2,5,0,0.43
+const,jacobian,1.2,hJ=6 lr=0.7,100,3,2,4,0,0.34
+const,jacobian,1.2,hJ=6 lr=1,100,4,2,5,0,0.36
+const,jacobian,1.2,hJ=8 lr=0.2,100,7,2,11,0,0.57
+const,jacobian,1.2,hJ=8 lr=0.3,100,5,2,8,0,0.54
+const,jacobian,1.2,hJ=8 lr=0.5,100,4,2,5,0,0.41
+const,jacobian,1.2,hJ=8 lr=0.7,100,3,2,4,0,0.30
+const,jacobian,1.2,hJ=8 lr=1,100,4,2,6,0,0.41
+const,jacobian,1.2,hJ=12 lr=0.2,100,7,2,10,0,0.57
+const,jacobian,1.2,hJ=12 lr=0.3,100,5,2,7,0,0.52
+const,jacobian,1.2,hJ=12 lr=0.5,100,4,2,5,0,0.37
+const,jacobian,1.2,hJ=12 lr=0.7,100,3,2,3,0,0.19
+const,jacobian,1.2,hJ=12 lr=1,100,4,2,7,0,0.50
+const,whitened,1.0,hJ=8 lr=0.3 h=0.5 k=1,96,25,5,65,4,0.17
+const,whitened,1.0,hJ=8 lr=0.5 h=0.5 k=1,86,32,5,80,14,0.16
+const,whitened,1.0,hJ=8 lr=1 h=0.5 k=1,21,25,5,58,79,0.27
+const,whitened,1.0,hJ=8 lr=0.3 h=1 k=1,100,18,5,35,0,0.18
+const,whitened,1.0,hJ=8 lr=0.5 h=1 k=1,100,19,5,50,0,0.19
+const,whitened,1.0,hJ=8 lr=1 h=1 k=1,64,42,5,115,36,0.18
+const,whitened,1.1,hJ=8 lr=0.3 h=0.5 k=1,96,12,2,28,4,0.28
+const,whitened,1.1,hJ=8 lr=0.5 h=0.5 k=1,88,15,2,32,14,0.26
+const,whitened,1.1,hJ=8 lr=1 h=0.5 k=1,38,17,2,37,79,0.35
+const,whitened,1.1,hJ=8 lr=0.3 h=1 k=1,100,11,2,17,0,0.21
+const,whitened,1.1,hJ=8 lr=0.5 h=1 k=1,100,10,2,20,0,0.25
+const,whitened,1.1,hJ=8 lr=1 h=1 k=1,77,20,2,44,36,0.27
+const,whitened,1.2,hJ=8 lr=0.3 h=0.5 k=1,96,9,2,20,4,0.41
+const,whitened,1.2,hJ=8 lr=0.5 h=0.5 k=1,88,11,2,26,14,0.35
+const,whitened,1.2,hJ=8 lr=1 h=0.5 k=1,46,13,2,29,79,0.39
+const,whitened,1.2,hJ=8 lr=0.3 h=1 k=1,100,9,2,17,0,0.39
+const,whitened,1.2,hJ=8 lr=0.5 h=1 k=1,100,9,2,17,0,0.28
+const,whitened,1.2,hJ=8 lr=1 h=1 k=1,79,16,2,43,36,0.35
+const,random,1.0,hJ=8 lr=0.3 h=0.125 k=1,100,18,5,38,0,0.11
+const,random,1.0,hJ=8 lr=0.5 h=0.125 k=1,100,12,5,29,0,0.10
+const,random,1.0,hJ=8 lr=1 h=0.125 k=1,92,58,5,185,6,0.20
+const,random,1.1,hJ=8 lr=0.3 h=0.125 k=1,100,11,2,17,0,0.31
+const,random,1.1,hJ=8 lr=0.5 h=0.125 k=1,100,7,2,11,0,0.18
+const,random,1.1,hJ=8 lr=1 h=0.125 k=1,92,45,2,161,6,0.31
+const,random,1.2,hJ=8 lr=0.3 h=0.125 k=1,100,9,2,14,0,0.47
+const,random,1.2,hJ=8 lr=0.5 h=0.125 k=1,100,6,2,11,0,0.28
+const,random,1.2,hJ=8 lr=1 h=0.125 k=1,94,35,2,99,6,0.45
+grid,jacobian,1.0,hJ=0.3 lr=0.2,0,156,118,191,91,35.52
+grid,jacobian,1.0,hJ=0.3 lr=0.3,0,119,92,144,100,nan
+grid,jacobian,1.0,hJ=0.3 lr=0.5,0,88,72,105,100,nan
+grid,jacobian,1.0,hJ=0.3 lr=0.7,0,75,64,86,100,nan
+grid,jacobian,1.0,hJ=0.3 lr=1,0,65,57,72,100,nan
+grid,jacobian,1.0,hJ=1 lr=0.2,0,110,87,144,100,nan
+grid,jacobian,1.0,hJ=1 lr=0.3,0,87,72,111,100,nan
+grid,jacobian,1.0,hJ=1 lr=0.5,0,69,60,86,100,nan
+grid,jacobian,1.0,hJ=1 lr=0.7,0,61,55,71,100,nan
+grid,jacobian,1.0,hJ=1 lr=1,0,55,50,61,100,nan
+grid,jacobian,1.0,hJ=2 lr=0.2,3,140,94,191,82,4.35
+grid,jacobian,1.0,hJ=2 lr=0.3,3,113,77,185,94,2.20
+grid,jacobian,1.0,hJ=2 lr=0.5,1,85,62,157,96,2.23
+grid,jacobian,1.0,hJ=2 lr=0.7,1,76,57,127,98,2.06
+grid,jacobian,1.0,hJ=2 lr=1,0,66,51,99,97,2.44
+grid,jacobian,1.0,hJ=4 lr=0.2,82,90,56,191,7,1.18
+grid,jacobian,1.0,hJ=4 lr=0.3,83,81,51,191,7,1.15
+grid,jacobian,1.0,hJ=4 lr=0.5,79,77,48,191,12,1.16
+grid,jacobian,1.0,hJ=4 lr=0.7,69,90,47,191,17,1.21
+grid,jacobian,1.0,hJ=4 lr=1,43,109,52,191,36,1.27
+grid,jacobian,1.0,hJ=6 lr=0.2,98,62,54,72,1,0.97
+grid,jacobian,1.0,hJ=6 lr=0.3,98,58,49,76,1,0.95
+grid,jacobian,1.0,hJ=6 lr=0.5,97,55,46,66,1,0.95
+grid,jacobian,1.0,hJ=6 lr=0.7,98,57,45,92,1,1.00
+grid,jacobian,1.0,hJ=6 lr=1,32,92,51,191,59,1.09
+grid,jacobian,1.0,hJ=8 lr=0.2,99,59,53,70,1,0.85
+grid,jacobian,1.0,hJ=8 lr=0.3,99,54,49,59,1,0.86
+grid,jacobian,1.0,hJ=8 lr=0.5,99,50,46,58,1,0.88
+grid,jacobian,1.0,hJ=8 lr=0.7,99,52,45,70,1,0.91
+grid,jacobian,1.0,hJ=8 lr=1,1,64,54,86,99,1.05
+grid,jacobian,1.0,hJ=12 lr=0.2,99,56,52,62,1,0.77
+grid,jacobian,1.0,hJ=12 lr=0.3,99,52,48,55,1,0.77
+grid,jacobian,1.0,hJ=12 lr=0.5,99,48,46,52,1,0.78
+grid,jacobian,1.0,hJ=12 lr=0.7,99,50,45,63,1,0.84
+grid,jacobian,1.0,hJ=12 lr=1,0,55,51,60,100,nan
+grid,jacobian,1.1,hJ=0.3 lr=0.2,0,156,118,191,91,35.52
+grid,jacobian,1.1,hJ=0.3 lr=0.3,0,119,92,144,100,nan
+grid,jacobian,1.1,hJ=0.3 lr=0.5,0,88,72,105,100,nan
+grid,jacobian,1.1,hJ=0.3 lr=0.7,0,75,64,86,100,nan
+grid,jacobian,1.1,hJ=0.3 lr=1,0,65,57,72,100,nan
+grid,jacobian,1.1,hJ=1 lr=0.2,0,110,87,144,100,nan
+grid,jacobian,1.1,hJ=1 lr=0.3,0,87,72,111,100,nan
+grid,jacobian,1.1,hJ=1 lr=0.5,0,69,60,86,100,nan
+grid,jacobian,1.1,hJ=1 lr=0.7,0,61,55,71,100,nan
+grid,jacobian,1.1,hJ=1 lr=1,0,55,50,61,100,nan
+grid,jacobian,1.1,hJ=2 lr=0.2,6,137,75,191,82,3.90
+grid,jacobian,1.1,hJ=2 lr=0.3,5,110,73,178,94,1.74
+grid,jacobian,1.1,hJ=2 lr=0.5,4,83,60,127,96,1.57
+grid,jacobian,1.1,hJ=2 lr=0.7,3,74,55,127,98,1.80
+grid,jacobian,1.1,hJ=2 lr=1,1,66,51,99,97,2.11
+grid,jacobian,1.1,hJ=4 lr=0.2,88,73,54,180,7,1.23
+grid,jacobian,1.1,hJ=4 lr=0.3,89,66,50,161,7,1.22
+grid,jacobian,1.1,hJ=4 lr=0.5,88,61,46,102,12,1.21
+grid,jacobian,1.1,hJ=4 lr=0.7,84,63,45,121,17,1.25
+grid,jacobian,1.1,hJ=4 lr=1,65,75,45,177,36,1.25
+grid,jacobian,1.1,hJ=6 lr=0.2,99,56,52,62,1,1.05
+grid,jacobian,1.1,hJ=6 lr=0.3,98,53,49,56,1,1.05
+grid,jacobian,1.1,hJ=6 lr=0.5,98,49,45,54,1,1.04
+grid,jacobian,1.1,hJ=6 lr=0.7,98,49,44,56,1,1.04
+grid,jacobian,1.1,hJ=6 lr=1,55,69,46,108,59,1.11
+grid,jacobian,1.1,hJ=8 lr=0.2,99,55,51,59,1,0.94
+grid,jacobian,1.1,hJ=8 lr=0.3,99,51,48,54,1,0.92
+grid,jacobian,1.1,hJ=8 lr=0.5,99,47,45,49,1,0.96
+grid,jacobian,1.1,hJ=8 lr=0.7,99,47,44,53,1,0.98
+grid,jacobian,1.1,hJ=8 lr=1,6,63,52,84,99,1.06
+grid,jacobian,1.1,hJ=12 lr=0.2,99,54,51,58,1,0.84
+grid,jacobian,1.1,hJ=12 lr=0.3,99,50,47,53,1,0.84
+grid,jacobian,1.1,hJ=12 lr=0.5,99,47,45,48,1,0.86
+grid,jacobian,1.1,hJ=12 lr=0.7,99,46,44,49,1,0.89
+grid,jacobian,1.1,hJ=12 lr=1,0,55,51,60,100,nan
+grid,jacobian,1.2,hJ=0.3 lr=0.2,0,156,118,191,91,35.52
+grid,jacobian,1.2,hJ=0.3 lr=0.3,0,119,92,144,100,nan
+grid,jacobian,1.2,hJ=0.3 lr=0.5,0,88,72,105,100,nan
+grid,jacobian,1.2,hJ=0.3 lr=0.7,0,75,64,86,100,nan
+grid,jacobian,1.2,hJ=0.3 lr=1,0,65,57,72,100,nan
+grid,jacobian,1.2,hJ=1 lr=0.2,0,110,87,144,100,nan
+grid,jacobian,1.2,hJ=1 lr=0.3,0,87,72,111,100,nan
+grid,jacobian,1.2,hJ=1 lr=0.5,0,69,60,86,100,nan
+grid,jacobian,1.2,hJ=1 lr=0.7,0,61,55,71,100,nan
+grid,jacobian,1.2,hJ=1 lr=1,0,55,50,61,100,nan
+grid,jacobian,1.2,hJ=2 lr=0.2,14,128,62,191,82,1.94
+grid,jacobian,1.2,hJ=2 lr=0.3,11,103,60,166,94,1.67
+grid,jacobian,1.2,hJ=2 lr=0.5,7,79,55,109,96,1.60
+grid,jacobian,1.2,hJ=2 lr=0.7,6,72,51,104,98,1.55
+grid,jacobian,1.2,hJ=2 lr=1,3,63,51,90,97,1.82
+grid,jacobian,1.2,hJ=4 lr=0.2,92,64,52,122,7,1.33
+grid,jacobian,1.2,hJ=4 lr=0.3,94,59,49,117,7,1.32
+grid,jacobian,1.2,hJ=4 lr=0.5,90,53,45,77,12,1.30
+grid,jacobian,1.2,hJ=4 lr=0.7,90,54,44,81,17,1.36
+grid,jacobian,1.2,hJ=4 lr=1,78,58,44,82,36,1.35
+grid,jacobian,1.2,hJ=6 lr=0.2,99,54,51,59,1,1.15
+grid,jacobian,1.2,hJ=6 lr=0.3,99,50,48,54,1,1.14
+grid,jacobian,1.2,hJ=6 lr=0.5,98,48,45,50,1,1.11
+grid,jacobian,1.2,hJ=6 lr=0.7,99,46,44,50,1,1.13
+grid,jacobian,1.2,hJ=6 lr=1,65,59,44,87,59,1.17
+grid,jacobian,1.2,hJ=8 lr=0.2,99,54,50,56,1,1.00
+grid,jacobian,1.2,hJ=8 lr=0.3,99,50,47,52,1,1.01
+grid,jacobian,1.2,hJ=8 lr=0.5,99,46,44,48,1,1.00
+grid,jacobian,1.2,hJ=8 lr=0.7,99,45,44,48,1,1.03
+grid,jacobian,1.2,hJ=8 lr=1,17,60,47,73,99,1.13
+grid,jacobian,1.2,hJ=12 lr=0.2,99,53,49,56,1,0.90
+grid,jacobian,1.2,hJ=12 lr=0.3,100,49,47,51,1,0.92
+grid,jacobian,1.2,hJ=12 lr=0.5,100,46,44,47,1,0.90
+grid,jacobian,1.2,hJ=12 lr=0.7,100,45,43,47,1,0.93
+grid,jacobian,1.2,hJ=12 lr=1,0,55,51,60,100,nan
+grid,whitened,1.0,hJ=8 lr=0.02 h=0.5 k=10,21,2840,414,3191,8,2.25
+grid,whitened,1.0,hJ=8 lr=0.02 h=0.5 k=20,24,5800,4258,6191,1,2.26
+grid,whitened,1.0,hJ=8 lr=0.05 h=0.5 k=10,19,627,103,2690,77,1.23
+grid,whitened,1.0,hJ=8 lr=0.05 h=0.5 k=20,51,2703,163,6191,35,1.44
+grid,whitened,1.0,hJ=8 lr=0.02 h=1 k=10,21,3014,2138,3191,1,2.32
+grid,whitened,1.0,hJ=8 lr=0.02 h=1 k=20,23,5901,4426,6191,0,2.31
+grid,whitened,1.0,hJ=8 lr=0.05 h=1 k=10,42,1378,123,3191,43,1.32
+grid,whitened,1.0,hJ=8 lr=0.05 h=1 k=20,52,3783,245,6191,15,1.46
+grid,whitened,1.1,hJ=8 lr=0.02 h=0.5 k=10,34,2719,414,3191,8,2.25
+grid,whitened,1.1,hJ=8 lr=0.02 h=0.5 k=20,36,5541,3723,6191,1,2.31
+grid,whitened,1.1,hJ=8 lr=0.05 h=0.5 k=10,21,548,103,2078,77,1.41
+grid,whitened,1.1,hJ=8 lr=0.05 h=0.5 k=20,56,2285,163,6191,35,1.73
+grid,whitened,1.1,hJ=8 lr=0.02 h=1 k=10,38,2852,1783,3191,1,2.32
+grid,whitened,1.1,hJ=8 lr=0.02 h=1 k=20,36,5643,3727,6191,0,2.31
+grid,whitened,1.1,hJ=8 lr=0.05 h=1 k=10,48,1136,123,3191,43,1.52
+grid,whitened,1.1,hJ=8 lr=0.05 h=1 k=20,62,3266,245,6191,15,1.71
+grid,whitened,1.2,hJ=8 lr=0.02 h=0.5 k=10,43,2570,414,3191,8,2.36
+grid,whitened,1.2,hJ=8 lr=0.02 h=0.5 k=20,50,5266,3034,6191,1,2.42
+grid,whitened,1.2,hJ=8 lr=0.05 h=0.5 k=10,23,475,103,1786,77,1.72
+grid,whitened,1.2,hJ=8 lr=0.05 h=0.5 k=20,58,1977,163,6191,35,1.94
+grid,whitened,1.2,hJ=8 lr=0.02 h=1 k=10,45,2722,1616,3191,1,2.38
+grid,whitened,1.2,hJ=8 lr=0.02 h=1 k=20,46,5314,3108,6191,0,2.36
+grid,whitened,1.2,hJ=8 lr=0.05 h=1 k=10,53,962,123,2941,43,1.73
+grid,whitened,1.2,hJ=8 lr=0.05 h=1 k=20,63,2935,245,6191,15,1.89
+grid,random,1.0,hJ=8 lr=0.01 h=0.3 k=20,0,5963,6031,6191,5,3.56
+grid,random,1.0,hJ=8 lr=0.02 h=0.3 k=20,1,2385,204,6191,71,3.08
+grid,random,1.1,hJ=8 lr=0.01 h=0.3 k=20,0,5963,6031,6191,5,3.56
+grid,random,1.1,hJ=8 lr=0.02 h=0.3 k=20,3,2366,204,6191,71,3.08
+grid,random,1.2,hJ=8 lr=0.01 h=0.3 k=20,1,5961,5836,6191,5,3.56
+grid,random,1.2,hJ=8 lr=0.02 h=0.3 k=20,6,2299,204,6191,71,3.08

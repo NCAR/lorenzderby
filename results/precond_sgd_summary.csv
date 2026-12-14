@@ -1,0 +1,19 @@
+problem,variant,target_rmse,tuned_setting,success_pct,mean_runs,p05_runs,p95_runs,diverged_pct,median_rms_err
+const,jacobian,1.0,hJ=12 lr=0.7,100,5,3,10,0,0.10
+const,jacobian,1.1,hJ=12 lr=0.7,100,3,2,4,0,0.15
+const,jacobian,1.2,hJ=12 lr=0.7,100,3,2,3,0,0.19
+const,whitened,1.0,hJ=8 lr=0.3 h=1 k=1,100,18,5,35,0,0.18
+const,whitened,1.1,hJ=8 lr=0.5 h=1 k=1,100,10,2,20,0,0.25
+const,whitened,1.2,hJ=8 lr=0.5 h=1 k=1,100,9,2,17,0,0.28
+const,random,1.0,hJ=8 lr=0.5 h=0.125 k=1,100,12,5,29,0,0.10
+const,random,1.1,hJ=8 lr=0.5 h=0.125 k=1,100,7,2,11,0,0.18
+const,random,1.2,hJ=8 lr=0.5 h=0.125 k=1,100,6,2,11,0,0.28
+grid,jacobian,1.0,hJ=12 lr=0.5,99,48,46,52,1,0.78
+grid,jacobian,1.1,hJ=12 lr=0.7,99,46,44,49,1,0.89
+grid,jacobian,1.2,hJ=12 lr=0.7,100,45,43,47,1,0.93
+grid,whitened,1.0,hJ=8 lr=0.05 h=1 k=20,52,3783,245,6191,15,1.46
+grid,whitened,1.1,hJ=8 lr=0.05 h=1 k=20,62,3266,245,6191,15,1.71
+grid,whitened,1.2,hJ=8 lr=0.05 h=1 k=20,63,2935,245,6191,15,1.89
+grid,random,1.0,hJ=8 lr=0.02 h=0.3 k=20,1,2385,204,6191,71,3.08
+grid,random,1.1,hJ=8 lr=0.02 h=0.3 k=20,3,2366,204,6191,71,3.08
+grid,random,1.2,hJ=8 lr=0.02 h=0.3 k=20,6,2299,204,6191,71,3.08

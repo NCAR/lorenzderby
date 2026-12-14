@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Docs build
+docs/_build/
+docs/api/generated/
+
+# Gjini et al. code, downloaded from Zenodo on first use (CC BY 4.0, not redistributed)
+the-eki-race/
+
+# Raw run stores and logs (large; regenerate with `lorenzderby run`)
+results/*.pkl
+results/*.npz
+results/*.log
+
+# The paper itself; cite the DOI instead
+*.pdf
+
+.DS_Store

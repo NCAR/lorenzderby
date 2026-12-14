@@ -1,0 +1,136 @@
+problem,implementation,gradient,target_rmse,tuned_setting,success_pct,mean_runs,p05_runs,p95_runs,median_final_rmse,median_rms_err,how_runs_ended
+const,scipy,fd,1.0,h=0.125,92,14,4,28,1.08,0.12,solver stopped 8; target 92
+const,scipy,fd,1.1,h=0.125,99,8,1,16,1.08,0.15,solver stopped 8; target 92
+const,scipy,fd,1.2,h=0.125,99,7,1,13,1.08,0.24,solver stopped 8; target 92
+const,scipy,fd,1.0,h=0.5,95,12,4,24,1.09,0.11,solver stopped 5; target 95
+const,scipy,fd,1.1,h=0.5,99,8,1,13,1.09,0.17,solver stopped 5; target 95
+const,scipy,fd,1.2,h=0.5,99,6,1,10,1.09,0.21,solver stopped 5; target 95
+const,scipy,fd,1.0,h=1,90,13,4,27,1.09,0.20,solver stopped 10; target 90
+const,scipy,fd,1.1,h=1,99,8,1,13,1.09,0.22,solver stopped 10; target 90
+const,scipy,fd,1.2,h=1,99,6,1,10,1.09,0.30,solver stopped 10; target 90
+const,scipy,jacobian,1.0,h=2,93,6,3,11,1.08,0.10,solver stopped 7; target 93
+const,scipy,jacobian,1.1,h=2,99,4,1,5,1.08,0.15,solver stopped 7; target 93
+const,scipy,jacobian,1.2,h=2,99,4,1,5,1.08,0.20,solver stopped 7; target 93
+const,scipy,jacobian,1.0,h=8,95,5,3,9,1.09,0.13,solver stopped 5; target 95
+const,scipy,jacobian,1.1,h=8,98,4,1,6,1.09,0.15,solver stopped 5; target 95
+const,scipy,jacobian,1.2,h=8,99,4,1,5,1.09,0.21,solver stopped 5; target 95
+const,fixed,fd,1.0,h=0.125 lr=0.3,88,29,4,58,1.09,0.21,diverged 9; iteration cap 3; target 88
+const,fixed,fd,1.1,h=0.125 lr=0.3,88,23,1,52,1.09,0.34,diverged 9; iteration cap 3; target 88
+const,fixed,fd,1.2,h=0.125 lr=0.3,88,20,1,40,1.09,0.53,diverged 9; iteration cap 3; target 88
+const,fixed,fd,1.0,h=0.125 lr=0.5,95,21,6,37,1.07,0.14,diverged 3; iteration cap 2; target 95
+const,fixed,fd,1.1,h=0.125 lr=0.5,96,13,1,25,1.07,0.31,diverged 3; iteration cap 2; target 95
+const,fixed,fd,1.2,h=0.125 lr=0.5,96,11,1,19,1.07,0.39,diverged 3; iteration cap 2; target 95
+const,fixed,fd,1.0,h=0.125 lr=1,97,19,4,28,1.09,0.10,diverged 1; iteration cap 2; target 97
+const,fixed,fd,1.1,h=0.125 lr=1,97,14,1,16,1.09,0.16,diverged 1; iteration cap 2; target 97
+const,fixed,fd,1.2,h=0.125 lr=1,97,13,1,13,1.09,0.27,diverged 1; iteration cap 2; target 97
+const,fixed,fd,1.0,h=0.5 lr=0.3,95,24,4,46,1.06,0.21,diverged 4; iteration cap 1; target 95
+const,fixed,fd,1.1,h=0.5 lr=0.3,95,16,1,25,1.06,0.42,diverged 4; iteration cap 1; target 95
+const,fixed,fd,1.2,h=0.5 lr=0.3,95,13,1,22,1.06,0.57,diverged 4; iteration cap 1; target 95
+const,fixed,fd,1.0,h=0.5 lr=0.5,97,18,6,28,1.07,0.14,diverged 2; iteration cap 1; target 97
+const,fixed,fd,1.1,h=0.5 lr=0.5,97,12,1,16,1.07,0.30,diverged 2; iteration cap 1; target 97
+const,fixed,fd,1.2,h=0.5 lr=0.5,97,10,1,13,1.07,0.42,diverged 2; iteration cap 1; target 97
+const,fixed,fd,1.0,h=0.5 lr=1,100,14,4,28,1.07,0.08,target 100
+const,fixed,fd,1.1,h=0.5 lr=1,100,9,1,13,1.07,0.18,target 100
+const,fixed,fd,1.2,h=0.5 lr=1,100,7,1,10,1.07,0.22,target 100
+const,fixed,fd,1.0,h=1 lr=0.3,91,25,4,55,1.06,0.30,diverged 8; iteration cap 1; target 91
+const,fixed,fd,1.1,h=1 lr=0.3,91,17,1,25,1.06,0.40,diverged 8; iteration cap 1; target 91
+const,fixed,fd,1.2,h=1 lr=0.3,91,14,1,22,1.06,0.59,diverged 8; iteration cap 1; target 91
+const,fixed,fd,1.0,h=1 lr=0.5,94,21,6,37,1.06,0.20,diverged 5; iteration cap 1; target 94
+const,fixed,fd,1.1,h=1 lr=0.5,94,13,1,19,1.06,0.35,diverged 5; iteration cap 1; target 94
+const,fixed,fd,1.2,h=1 lr=0.5,94,10,1,13,1.06,0.48,diverged 5; iteration cap 1; target 94
+const,fixed,fd,1.0,h=1 lr=1,98,16,4,28,1.08,0.21,diverged 1; iteration cap 1; target 98
+const,fixed,fd,1.1,h=1 lr=1,98,11,1,16,1.08,0.27,diverged 1; iteration cap 1; target 98
+const,fixed,fd,1.2,h=1 lr=1,98,9,1,10,1.08,0.36,diverged 1; iteration cap 1; target 98
+const,fixed,jacobian,1.0,h=2 lr=0.3,97,10,4,16,1.07,0.20,diverged 2; iteration cap 1; target 97
+const,fixed,jacobian,1.1,h=2 lr=0.3,99,7,1,11,1.07,0.37,diverged 2; iteration cap 1; target 97
+const,fixed,jacobian,1.2,h=2 lr=0.3,99,5,1,10,1.07,0.51,diverged 2; iteration cap 1; target 97
+const,fixed,jacobian,1.0,h=2 lr=0.5,99,9,3,14,1.07,0.12,iteration cap 1; target 99
+const,fixed,jacobian,1.1,h=2 lr=0.5,100,5,1,7,1.07,0.31,iteration cap 1; target 99
+const,fixed,jacobian,1.2,h=2 lr=0.5,100,4,1,6,1.07,0.40,iteration cap 1; target 99
+const,fixed,jacobian,1.0,h=2 lr=1,100,6,3,10,1.07,0.10,target 100
+const,fixed,jacobian,1.1,h=2 lr=1,100,4,1,5,1.07,0.19,target 100
+const,fixed,jacobian,1.2,h=2 lr=1,100,3,1,5,1.07,0.23,target 100
+const,fixed,jacobian,1.0,h=8 lr=0.3,99,10,3,15,1.05,0.20,diverged 1; target 99
+const,fixed,jacobian,1.1,h=8 lr=0.3,99,7,1,11,1.05,0.37,diverged 1; target 99
+const,fixed,jacobian,1.2,h=8 lr=0.3,99,5,1,9,1.05,0.55,diverged 1; target 99
+const,fixed,jacobian,1.0,h=8 lr=0.5,99,8,3,14,1.06,0.12,diverged 1; target 99
+const,fixed,jacobian,1.1,h=8 lr=0.5,99,5,1,7,1.06,0.28,diverged 1; target 99
+const,fixed,jacobian,1.2,h=8 lr=0.5,99,4,1,7,1.06,0.42,diverged 1; target 99
+const,fixed,jacobian,1.0,h=8 lr=1,99,6,3,11,1.07,0.10,diverged 1; target 99
+const,fixed,jacobian,1.1,h=8 lr=1,99,4,1,5,1.07,0.14,diverged 1; target 99
+const,fixed,jacobian,1.2,h=8 lr=1,99,3,1,4,1.07,0.19,diverged 1; target 99
+grid,scipy,fd,1.0,h=0.3,0,1264,810,2430,3.81,4.53,solver stopped 100
+grid,scipy,fd,1.1,h=0.3,0,1264,810,2430,3.81,4.53,solver stopped 100
+grid,scipy,fd,1.2,h=0.3,0,1264,810,2430,3.81,4.53,solver stopped 100
+grid,scipy,fd,1.0,h=1,1,1683,810,2600,1.73,2.24,solver stopped 99; target 1
+grid,scipy,fd,1.1,h=1,2,1678,810,2592,1.73,2.24,solver stopped 99; target 1
+grid,scipy,fd,1.2,h=1,6,1643,810,2515,1.73,2.24,solver stopped 99; target 1
+grid,scipy,random,1.0,h=0.3 k=20,0,679,408,1109,3.71,4.38,solver stopped 100
+grid,scipy,random,1.1,h=0.3 k=20,0,679,408,1109,3.71,4.38,solver stopped 100
+grid,scipy,random,1.2,h=0.3 k=20,0,679,408,1109,3.71,4.38,solver stopped 100
+grid,scipy,jacobian,1.0,h=6,0,58,49,67,1.90,2.09,solver stopped 100
+grid,scipy,jacobian,1.1,h=6,0,58,49,67,1.90,2.09,solver stopped 100
+grid,scipy,jacobian,1.2,h=6,1,58,49,67,1.90,2.09,solver stopped 100
+grid,scipy,jacobian,1.0,h=12,0,56,48,66,2.01,2.20,solver stopped 100
+grid,scipy,jacobian,1.1,h=12,0,56,48,66,2.01,2.20,solver stopped 100
+grid,scipy,jacobian,1.2,h=12,2,56,48,65,2.01,2.20,solver stopped 100
+grid,fixed,fd,1.0,h=0.3 lr=0.1,0,5906,5642,6075,4.20,4.73,budget 94; diverged 6
+grid,fixed,fd,1.1,h=0.3 lr=0.1,0,5906,5642,6075,4.20,4.73,budget 94; diverged 6
+grid,fixed,fd,1.2,h=0.3 lr=0.1,0,5906,5642,6075,4.20,4.73,budget 94; diverged 6
+grid,fixed,fd,1.0,h=0.3 lr=0.3,0,4826,972,6075,3.09,3.74,budget 58; diverged 42
+grid,fixed,fd,1.1,h=0.3 lr=0.3,0,4826,972,6075,3.09,3.74,budget 58; diverged 42
+grid,fixed,fd,1.2,h=0.3 lr=0.3,0,4826,972,6075,3.09,3.74,budget 58; diverged 42
+grid,fixed,fd,1.0,h=0.3 lr=0.5,1,4801,1365,6075,3.05,3.77,budget 56; diverged 43; target 1
+grid,fixed,fd,1.1,h=0.3 lr=0.5,2,4798,1365,6075,3.05,3.70,budget 56; diverged 43; target 1
+grid,fixed,fd,1.2,h=0.3 lr=0.5,4,4776,1365,6075,3.05,3.70,budget 56; diverged 43; target 1
+grid,fixed,fd,1.0,h=0.3 lr=1,1,4538,1130,6075,1.90,2.60,budget 53; diverged 46; target 1
+grid,fixed,fd,1.1,h=0.3 lr=1,4,4504,1130,6075,1.90,2.60,budget 53; diverged 46; target 1
+grid,fixed,fd,1.2,h=0.3 lr=1,16,4371,1130,6075,1.90,2.51,budget 53; diverged 46; target 1
+grid,fixed,fd,1.0,h=1 lr=0.1,0,5240,239,6075,2.94,3.22,budget 72; diverged 28
+grid,fixed,fd,1.1,h=1 lr=0.1,0,5240,239,6075,2.94,3.22,budget 72; diverged 28
+grid,fixed,fd,1.2,h=1 lr=0.1,0,5240,239,6075,2.94,3.22,budget 72; diverged 28
+grid,fixed,fd,1.0,h=1 lr=0.3,7,5227,2256,6075,1.42,1.83,budget 67; diverged 26; target 7
+grid,fixed,fd,1.1,h=1 lr=0.3,27,4955,2180,6075,1.42,1.74,budget 67; diverged 26; target 7
+grid,fixed,fd,1.2,h=1 lr=0.3,51,4476,2103,6075,1.42,1.74,budget 67; diverged 26; target 7
+grid,fixed,fd,1.0,h=1 lr=0.5,39,4481,1122,6075,1.22,1.44,budget 28; diverged 34; target 38
+grid,fixed,fd,1.1,h=1 lr=0.5,61,3726,1122,6075,1.22,1.47,budget 28; diverged 34; target 38
+grid,fixed,fd,1.2,h=1 lr=0.5,67,3070,1122,6075,1.22,1.63,budget 28; diverged 34; target 38
+grid,fixed,fd,1.0,h=1 lr=1,82,3826,1933,6075,1.09,1.19,budget 7; diverged 11; target 82
+grid,fixed,fd,1.1,h=1 lr=1,91,2623,1374,4217,1.09,1.34,budget 7; diverged 11; target 82
+grid,fixed,fd,1.2,h=1 lr=1,95,1994,1135,3241,1.09,1.49,budget 7; diverged 11; target 82
+grid,fixed,random,1.0,h=0.3 k=20 lr=0.1,0,5767,3358,6027,4.06,4.63,budget 92; diverged 8
+grid,fixed,random,1.1,h=0.3 k=20 lr=0.1,0,5767,3358,6027,4.06,4.63,budget 92; diverged 8
+grid,fixed,random,1.2,h=0.3 k=20 lr=0.1,0,5767,3358,6027,4.06,4.63,budget 92; diverged 8
+grid,fixed,random,1.0,h=0.3 k=20 lr=0.3,1,3714,695,6027,3.39,4.25,budget 35; diverged 64; target 1
+grid,fixed,random,1.1,h=0.3 k=20 lr=0.3,3,3696,695,6027,3.39,4.25,budget 35; diverged 64; target 1
+grid,fixed,random,1.2,h=0.3 k=20 lr=0.3,13,3597,695,6027,3.39,3.92,budget 35; diverged 64; target 1
+grid,fixed,random,1.0,h=0.3 k=20 lr=0.5,5,3748,570,6027,3.70,4.18,budget 30; diverged 65; target 5
+grid,fixed,random,1.1,h=0.3 k=20 lr=0.5,14,3607,570,6027,3.70,4.07,budget 30; diverged 65; target 5
+grid,fixed,random,1.2,h=0.3 k=20 lr=0.5,20,3438,570,6027,3.70,3.80,budget 30; diverged 65; target 5
+grid,fixed,random,1.0,h=0.3 k=20 lr=1,20,3305,367,6027,2.30,3.73,budget 17; diverged 63; target 20
+grid,fixed,random,1.1,h=0.3 k=20 lr=1,33,2964,367,6027,2.30,3.20,budget 17; diverged 63; target 20
+grid,fixed,random,1.2,h=0.3 k=20 lr=1,46,2456,367,5871,2.30,2.16,budget 17; diverged 63; target 20
+grid,fixed,jacobian,1.0,h=6 lr=0.1,8,128,42,190,2.13,3.56,diverged 51; iteration cap 41; target 8
+grid,fixed,jacobian,1.1,h=6 lr=0.1,17,123,42,190,2.13,2.84,diverged 51; iteration cap 41; target 8
+grid,fixed,jacobian,1.2,h=6 lr=0.1,32,116,42,190,2.13,2.42,diverged 51; iteration cap 41; target 8
+grid,fixed,jacobian,1.0,h=6 lr=0.3,38,93,42,168,1.45,1.80,diverged 60; iteration cap 2; target 38
+grid,fixed,jacobian,1.1,h=6 lr=0.3,43,83,42,144,1.45,1.70,diverged 60; iteration cap 2; target 38
+grid,fixed,jacobian,1.2,h=6 lr=0.3,50,75,42,123,1.45,1.64,diverged 60; iteration cap 2; target 38
+grid,fixed,jacobian,1.0,h=6 lr=0.5,47,89,42,155,1.25,1.30,diverged 52; iteration cap 2; target 46
+grid,fixed,jacobian,1.1,h=6 lr=0.5,56,77,42,115,1.25,1.35,diverged 52; iteration cap 2; target 46
+grid,fixed,jacobian,1.2,h=6 lr=0.5,65,70,42,103,1.25,1.50,diverged 52; iteration cap 2; target 46
+grid,fixed,jacobian,1.0,h=6 lr=1,60,83,42,126,1.13,1.15,diverged 39; iteration cap 1; target 60
+grid,fixed,jacobian,1.1,h=6 lr=1,67,72,42,105,1.13,1.28,diverged 39; iteration cap 1; target 60
+grid,fixed,jacobian,1.2,h=6 lr=1,76,65,42,86,1.13,1.39,diverged 39; iteration cap 1; target 60
+grid,fixed,jacobian,1.0,h=12 lr=0.1,3,120,42,190,2.08,2.45,diverged 56; iteration cap 41; target 3
+grid,fixed,jacobian,1.1,h=12 lr=0.1,15,117,42,190,2.08,2.45,diverged 56; iteration cap 41; target 3
+grid,fixed,jacobian,1.2,h=12 lr=0.1,26,111,42,190,2.08,2.36,diverged 56; iteration cap 41; target 3
+grid,fixed,jacobian,1.0,h=12 lr=0.3,32,90,42,186,2.28,4.46,diverged 66; iteration cap 2; target 32
+grid,fixed,jacobian,1.1,h=12 lr=0.3,42,81,42,142,2.28,2.73,diverged 66; iteration cap 2; target 32
+grid,fixed,jacobian,1.2,h=12 lr=0.3,46,74,42,117,2.28,2.73,diverged 66; iteration cap 2; target 32
+grid,fixed,jacobian,1.0,h=12 lr=0.5,47,83,42,142,1.22,1.29,diverged 53; target 47
+grid,fixed,jacobian,1.1,h=12 lr=0.5,53,75,42,115,1.22,1.34,diverged 53; target 47
+grid,fixed,jacobian,1.2,h=12 lr=0.5,57,69,42,92,1.22,1.49,diverged 53; target 47
+grid,fixed,jacobian,1.0,h=12 lr=1,59,78,44,109,1.16,1.14,diverged 41; target 59
+grid,fixed,jacobian,1.1,h=12 lr=1,65,70,44,92,1.16,1.23,diverged 41; target 59
+grid,fixed,jacobian,1.2,h=12 lr=1,74,65,44,82,1.16,1.39,diverged 41; target 59
