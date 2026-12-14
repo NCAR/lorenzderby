@@ -1,10 +1,10 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
 name = "lorenzderby"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Optimizer races on the Lorenz-96 inverse problems of Gjini et al. (2026): ensemble Kalman inversion against gradient, quasi-Newton, emulator and shadowing methods"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,6 +33,14 @@ docs = ["sphinx>=7.0", "furo>=2024.1.29"]
 
 [project.scripts]
 lorenzderby = "lorenzderby.cli:main"
+
+# The version comes from git tags (v0.1.0 -> 0.1.0); commits after a tag get a
+# development version such as 0.1.1.dev3+g<commit>.
+[tool.hatch.version]
+source = "vcs"
+# Used when there is no git history to read, e.g. a source archive downloaded
+# from GitHub.
+fallback-version = "0.0.0"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lorenzderby"]

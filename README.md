@@ -94,6 +94,19 @@ regression tests compare against runs made on one machine (see
 pass with the same platform and library versions, so they are not part of the
 default run.
 
+## Versions
+
+The version is not written in the source: it is derived from git tags when the
+package is built or installed. To release version 1.2.3, tag the commit:
+
+```bash
+git tag -a v1.2.3 -m "lorenzderby 1.2.3"
+```
+
+Commits after a tag get a development version such as `1.2.4.dev3+g1a2b3c4`.
+An editable install records the version when it is installed; rerun `pip
+install -e .` after tagging to refresh it.
+
 ## Results in this repository
 
 `results/` holds the summary tables (CSV) and figures (PNG) of the eight

@@ -15,6 +15,12 @@ The most useful entry points are:
   command for the experiments, each of which is described by a YAML file.
 """
 
-__version__ = "0.1.0"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    #: Version of the installed package, derived from the git tag it was built from.
+    __version__ = version("lorenzderby")
+except PackageNotFoundError:  # a source tree that was not installed
+    __version__ = "0.0.0"
 
 __all__ = ["__version__"]
