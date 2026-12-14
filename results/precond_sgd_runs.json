@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "experiment": "precond_sgd",
+  "settings": {
+    "experiment": "precond_sgd",
+    "n_experiments": 100,
+    "targets": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "reliable": 0.9,
+    "results_dir": "results",
+    "problems": [
+      "const",
+      "grid"
+    ],
+    "max_iterations": {
+      "const": 100,
+      "grid": 150
+    },
+    "v_bound": 50.0,
+    "settings": {
+      "const": [
+        {
+          "variant": "jacobian",
+          "jacobian_step": [
+            0.3,
+            1.0,
+            2.0,
+            4.0,
+            6.0,
+            8.0,
+            12.0
+          ],
+          "step": null,
+          "learning_rate": [
+            0.2,
+            0.3,
+            0.5,
+            0.7,
+            1.0
+          ],
+          "directions": 0
+        },
+        {
+          "variant": "random",
+          "jacobian_step": 8.0,
+          "step": 0.125,
+          "learning_rate": [
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 1
+        },
+        {
+          "variant": "whitened",
+          "jacobian_step": 8.0,
+          "step": [
+            0.5,
+            1.0
+          ],
+          "learning_rate": [
+            0.3,
+            0.5,
+            1.0
+          ],
+          "directions": 1
+        }
+      ],
+      "grid": [
+        {
+          "variant": "jacobian",
+          "jacobian_step": [
+            0.3,
+            1.0,
+            2.0,
+            4.0,
+            6.0,
+            8.0,
+            12.0
+          ],
+          "step": null,
+          "learning_rate": [
+            0.2,
+            0.3,
+            0.5,
+            0.7,
+            1.0
+          ],
+          "directions": 0
+        },
+        {
+          "variant": "random",
+          "jacobian_step": 8.0,
+          "step": 0.3,
+          "learning_rate": [
+            0.01,
+            0.02
+          ],
+          "directions": 20
+        },
+        {
+          "variant": "whitened",
+          "jacobian_step": 8.0,
+          "step": [
+            0.5,
+            1.0
+          ],
+          "learning_rate": [
+            0.02,
+            0.05
+          ],
+          "directions": [
+            10,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "groups": {
+    "const": {
+      "key_fields": [
+        "variant",
+        "jacobian_step",
+        "step",
+        "learning_rate",
+        "directions",
+        "seed"
+      ],
+      "runs": 4400,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "diverged": "scalar",
+        "rmse": "ragged",
+        "runs_at": "ragged",
+        "phi_end": "array"
+      }
+    },
+    "grid": {
+      "key_fields": [
+        "variant",
+        "jacobian_step",
+        "step",
+        "learning_rate",
+        "directions",
+        "seed"
+      ],
+      "runs": 4500,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "diverged": "scalar",
+        "rmse": "ragged",
+        "runs_at": "ragged",
+        "phi_end": "array"
+      }
+    }
+  }
+}

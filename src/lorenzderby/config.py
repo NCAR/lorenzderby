@@ -198,3 +198,35 @@ class BaseSettings:
     def seeds(self) -> range:
         """Seeds of the random experiments."""
         return range(self.n_experiments)
+
+
+@dataclass(frozen=True)
+class MultiProblemSettings(BaseSettings):
+    """Settings shared by the experiments that run on both test problems.
+
+    Attributes:
+        problems: Names of the problems the experiment runs on.
+        max_iterations: Iteration cap for each problem; the paper's code uses
+            100 for one unknown and 150 for 40.
+    """
+
+    problems: tuple[str, ...]
+    max_iterations: dict[str, int]
+
+    @staticmethod
+    def common(raw: Mapping[str, Any]) -> dict:
+        """Read the shared settings from a YAML mapping.
+
+        Args:
+            raw: The YAML mapping.
+
+        Returns:
+            Keyword arguments for the fields of :class:`MultiProblemSettings`.
+        """
+        problems = tuple(raw.get("problems", ("const", "grid")))
+        caps = raw.get("max_iterations", {"const": 100, "grid": 150})
+        return dict(
+            **BaseSettings.common(raw),
+            problems=problems,
+            max_iterations={p: int(caps[p]) for p in problems},
+        )

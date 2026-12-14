@@ -1,0 +1,23 @@
+# Levenberg-Marquardt with a wide finite-difference Jacobian step, on both problems.
+# Run fig5 and fig6 first: the figure compares against them.
+#
+#   lorenzderby run configs/lm_wide_step.yaml
+
+experiment: lm_wide_step
+
+n_experiments: 100
+targets: [1.0, 1.1, 1.2]
+reliable: 0.9
+results_dir: results
+
+problems: [const, grid]
+max_iterations: {const: 100, grid: 150}   # the solver's cap on residual evaluations
+
+# (jacobian, step) settings tried. Steps are in whitened units.
+jacobians:
+  # The solver's own differencing, step = diff_step * |x_j|; null is the
+  # solver's default and reproduces the paper's LM baseline.
+  - {mode: relative, step: [null, 0.3, 1.0]}
+  # Jacobians supplied to the solver, same absolute step in every coordinate.
+  - {mode: forward, step: [0.03, 0.1, 0.3, 1.0, 2.0, 4.0, 6.0, 8.0, 12.0]}
+  - {mode: central, step: [1.0, 4.0]}

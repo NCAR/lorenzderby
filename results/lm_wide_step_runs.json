@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "experiment": "lm_wide_step",
+  "settings": {
+    "experiment": "lm_wide_step",
+    "n_experiments": 100,
+    "targets": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "reliable": 0.9,
+    "results_dir": "results",
+    "problems": [
+      "const",
+      "grid"
+    ],
+    "max_iterations": {
+      "const": 100,
+      "grid": 150
+    },
+    "jacobians": [
+      {
+        "mode": "relative",
+        "step": [
+          null,
+          0.3,
+          1.0
+        ]
+      },
+      {
+        "mode": "forward",
+        "step": [
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          2.0,
+          4.0,
+          6.0,
+          8.0,
+          12.0
+        ]
+      },
+      {
+        "mode": "central",
+        "step": [
+          1.0,
+          4.0
+        ]
+      }
+    ]
+  },
+  "groups": {
+    "const": {
+      "key_fields": [
+        "jacobian",
+        "step",
+        "seed"
+      ],
+      "runs": 1400,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "final_rmse": "scalar",
+        "phi_end": "array",
+        "moved": "scalar"
+      }
+    },
+    "grid": {
+      "key_fields": [
+        "jacobian",
+        "step",
+        "seed"
+      ],
+      "runs": 1400,
+      "fields": {
+        "hit_runs": "array",
+        "hit_phi": "array",
+        "total_runs": "scalar",
+        "final_rmse": "scalar",
+        "phi_end": "array",
+        "moved": "scalar"
+      }
+    }
+  }
+}
