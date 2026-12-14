@@ -66,8 +66,10 @@ class Settings(MultiProblemSettings):
         Returns:
             The settings.
         """
-        configs = tuple((mode, None if h is None else float(number(h)))
-                        for mode, h in expand_grid(raw["jacobians"], ("mode", "step")))
+        configs = tuple(
+            (mode, None if h is None else float(number(h)))
+            for mode, h in expand_grid(raw["jacobians"], ("mode", "step"))
+        )
         return cls(**cls.common(raw), configs=configs)
 
     @property
@@ -92,7 +94,7 @@ def run_job(settings: Settings, job: tuple) -> list:
     prob, mode, h, seed = job
     P = get_problem(prob)
     np.random.seed(seed)
-    v0 = np.random.normal(0, 1, size=P.n)          # same start as the paper's LM runs
+    v0 = np.random.normal(0, 1, size=P.n)  # same start as the paper's LM runs
     c = CountedResidual(P)
     kw = dict(method="lm", xtol=1e-8, ftol=1e-8, max_nfev=settings.max_iterations[prob])
     with np.errstate(all="ignore"), warnings.catch_warnings():
@@ -113,20 +115,27 @@ def run_job(settings: Settings, job: tuple) -> list:
         # Trial points and Jacobian perturbations share one call log here; only
         # the solver's final point is a clean estimate, so check it directly.
         fin = np.isfinite(v_end).all()
-        final_rmse = (np.sqrt(2) * np.linalg.norm(c.raw(v_end)[:P.n_y]) / np.sqrt(P.n_y)
-                      if fin else np.nan)
+        final_rmse = (
+            np.sqrt(2) * np.linalg.norm(c.raw(v_end)[: P.n_y]) / np.sqrt(P.n_y) if fin else np.nan
+        )
         hit_runs = np.full(len(settings.targets), np.nan)
         hit_phi = np.full((len(settings.targets), P.n), np.nan)
         for i, t in enumerate(settings.targets):
             if fin and final_rmse < t:
                 hit_runs[i], hit_phi[i] = c.runs, P.to_phi(v_end)
     else:
-        hit_runs, hit_phi = hits_from_trace(settings.targets, runs, rm,
-                                            lambda i: P.to_phi(c.trace[i][2]), P.n)
+        hit_runs, hit_phi = hits_from_trace(
+            settings.targets, runs, rm, lambda i: P.to_phi(c.trace[i][2]), P.n
+        )
         final_rmse = rm[-1] if len(rm) else np.nan
-    rec = dict(total_runs=total_runs, hit_runs=hit_runs, hit_phi=hit_phi,
-               final_rmse=float(final_rmse), phi_end=P.to_phi(v_end),
-               moved=float(np.linalg.norm(v_end - v0) / np.linalg.norm(v0)))
+    rec = dict(
+        total_runs=total_runs,
+        hit_runs=hit_runs,
+        hit_phi=hit_phi,
+        final_rmse=float(final_rmse),
+        phi_end=P.to_phi(v_end),
+        moved=float(np.linalg.norm(v_end - v0) / np.linalg.norm(v0)),
+    )
     return [(prob, (mode, h, seed), rec)]
 
 
@@ -139,8 +148,9 @@ def jobs(settings: Settings) -> list[tuple]:
     Returns:
         The jobs ``(problem, jacobian, step, seed)``.
     """
-    return [(p, m, h, s) for p in settings.problems for m, h in settings.configs
-            for s in settings.seeds]
+    return [
+        (p, m, h, s) for p in settings.problems for m, h in settings.configs for s in settings.seeds
+    ]
 
 
 def job_done(settings: Settings, job: tuple, results: dict) -> bool:
@@ -174,8 +184,10 @@ def summarise(settings: Settings, results: dict, prob: str, mode: str, h, target
     """
     recs = [results[prob][(mode, h, s)] for s in settings.seeds]
     out = summarise_hits(recs, settings.target_index(target), get_problem(prob).truth)
-    out.update(final_rmse=np.array([r["final_rmse"] for r in recs]),
-               moved=np.array([r["moved"] for r in recs]))
+    out.update(
+        final_rmse=np.array([r["final_rmse"] for r in recs]),
+        moved=np.array([r["moved"] for r in recs]),
+    )
     return out
 
 
@@ -191,8 +203,10 @@ def best_forward(settings: Settings, results: dict, prob: str, target: float) ->
     Returns:
         The chosen step and its summary.
     """
-    cands = [dict(summarise(settings, results, prob, "forward", h, target), h=h)
-             for h in settings.forward_steps]
+    cands = [
+        dict(summarise(settings, results, prob, "forward", h, target), h=h)
+        for h in settings.forward_steps
+    ]
     best = pick_best(cands, settings.reliable)
     return best["h"], best
 
@@ -220,20 +234,40 @@ def write_tables(settings: Settings, results: dict) -> None:
         results: The experiment's results.
     """
     S = settings
-    rows = [("problem", "jacobian", "step", "target_rmse", "success_pct",
-             "mean_runs", "p05_runs", "p95_runs", "mean_runs_when_reached",
-             "median_final_rmse", "median_rms_err")]
+    rows = [
+        (
+            "problem",
+            "jacobian",
+            "step",
+            "target_rmse",
+            "success_pct",
+            "mean_runs",
+            "p05_runs",
+            "p95_runs",
+            "mean_runs_when_reached",
+            "median_final_rmse",
+            "median_rms_err",
+        )
+    ]
     for prob in S.problems:
         for mode, h in S.configs:
             for t in S.targets:
                 d = summarise(S, results, prob, mode, h, t)
-                rows.append((prob, mode, "default" if h is None else f"{h:g}", t,
-                             f"{100 * d['ok'].mean():.0f}", f"{d['runs'].mean():.0f}",
-                             f"{np.percentile(d['runs'], 5):.0f}",
-                             f"{np.percentile(d['runs'], 95):.0f}",
-                             f"{d['runs'][d['ok']].mean():.0f}" if d["ok"].any() else "-",
-                             f"{np.nanmedian(d['final_rmse']):.2f}",
-                             f"{np.nanmedian(d['err']):.2f}"))
+                rows.append(
+                    (
+                        prob,
+                        mode,
+                        "default" if h is None else f"{h:g}",
+                        t,
+                        f"{100 * d['ok'].mean():.0f}",
+                        f"{d['runs'].mean():.0f}",
+                        f"{np.percentile(d['runs'], 5):.0f}",
+                        f"{np.percentile(d['runs'], 95):.0f}",
+                        f"{d['runs'][d['ok']].mean():.0f}" if d["ok"].any() else "-",
+                        f"{np.nanmedian(d['final_rmse']):.2f}",
+                        f"{np.nanmedian(d['err']):.2f}",
+                    )
+                )
     path = write_csv(S.results_dir / "lm_wide_step.csv", rows)
     print_rows(rows, keep=lambda r: r[3] in ("target_rmse", 1.0, 1.2))
     print(f"(all targets: {path})")

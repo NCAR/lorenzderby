@@ -28,8 +28,15 @@ class Optimizer:
         t: Steps taken so far.
     """
 
-    def __init__(self, name: str, lr: float, weight_decay: float = 1.0, momentum: float = 0.9,
-                 betas: tuple[float, float] = (0.9, 0.999), eps: float = 1e-8):
+    def __init__(
+        self,
+        name: str,
+        lr: float,
+        weight_decay: float = 1.0,
+        momentum: float = 0.9,
+        betas: tuple[float, float] = (0.9, 0.999),
+        eps: float = 1e-8,
+    ):
         """Set up an optimizer.
 
         Args:
@@ -62,10 +69,10 @@ class Optimizer:
         """
         self.t += 1
         if self.name == "AdamW":
-            g = g_misfit                           # prior handled as weight decay
+            g = g_misfit  # prior handled as weight decay
             v = v - self.lr * self.wd * v
         else:
-            g = g_misfit + v                       # gradient of the prior term 0.5*v^2
+            g = g_misfit + v  # gradient of the prior term 0.5*v^2
         if self.name == "SGD":
             return v - self.lr * g
         if self.name == "SGD+mom":
@@ -74,6 +81,6 @@ class Optimizer:
         b1, b2 = self.betas
         self.m = b1 * self.m + (1 - b1) * g
         self.s = b2 * self.s + (1 - b2) * g * g
-        m_hat = self.m / (1 - b1 ** self.t)
-        s_hat = self.s / (1 - b2 ** self.t)
+        m_hat = self.m / (1 - b1**self.t)
+        s_hat = self.s / (1 - b2**self.t)
         return v - self.lr * m_hat / (np.sqrt(s_hat) + self.eps)

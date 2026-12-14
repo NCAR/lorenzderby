@@ -17,8 +17,9 @@ from lorenzderby.problems import get_problem
 from lorenzderby.tuning import summarise_hits
 
 
-def read_configs(raw_settings: dict, fields: Sequence[str],
-                 convert: Sequence[Callable[[Any], Any]]) -> dict[str, tuple[tuple, ...]]:
+def read_configs(
+    raw_settings: dict, fields: Sequence[str], convert: Sequence[Callable[[Any], Any]]
+) -> dict[str, tuple[tuple, ...]]:
     """Read the settings tried for each problem from a YAML mapping.
 
     Args:
@@ -30,9 +31,13 @@ def read_configs(raw_settings: dict, fields: Sequence[str],
     Returns:
         ``{problem: (setting, ...)}`` in the order of the YAML file.
     """
-    return {prob: tuple(tuple(f(x) for f, x in zip(convert, cfg, strict=True))
-                        for cfg in expand_grid(blocks, fields))
-            for prob, blocks in raw_settings.items()}
+    return {
+        prob: tuple(
+            tuple(f(x) for f, x in zip(convert, cfg, strict=True))
+            for cfg in expand_grid(blocks, fields)
+        )
+        for prob, blocks in raw_settings.items()
+    }
 
 
 def optional(convert: Callable[[Any], Any]) -> Callable[[Any], Any]:
@@ -56,8 +61,12 @@ def jobs(settings) -> list[tuple]:
     Returns:
         The jobs ``(problem, *setting, seed)``.
     """
-    return [(p, *cfg, s) for p in settings.problems for cfg in settings.configs[p]
-            for s in settings.seeds]
+    return [
+        (p, *cfg, s)
+        for p in settings.problems
+        for cfg in settings.configs[p]
+        for s in settings.seeds
+    ]
 
 
 def job_done(settings, job: tuple, results: dict) -> bool:
@@ -74,8 +83,9 @@ def job_done(settings, job: tuple, results: dict) -> bool:
     return tuple(job[1:]) in results[job[0]]
 
 
-def summarise(settings, results: dict, prob: str, cfg: tuple, target: float,
-              extra: Sequence[str] = ()) -> dict:
+def summarise(
+    settings, results: dict, prob: str, cfg: tuple, target: float, extra: Sequence[str] = ()
+) -> dict:
     """Summarise the experiments of one setting for one target.
 
     Args:
@@ -91,8 +101,9 @@ def summarise(settings, results: dict, prob: str, cfg: tuple, target: float,
         forcing error ``"err"`` and each field of ``extra``.
     """
     recs = [results[prob][(*cfg, s)] for s in settings.seeds]
-    out = dict(cfg=cfg, **summarise_hits(recs, settings.target_index(target),
-                                         get_problem(prob).truth))
+    out = dict(
+        cfg=cfg, **summarise_hits(recs, settings.target_index(target), get_problem(prob).truth)
+    )
     for field in extra:
         out[field] = np.array([r[field] for r in recs])
     return out
@@ -108,5 +119,9 @@ def run_stats(d: dict) -> tuple[str, str, str, str]:
         Success rate in percent, mean runs, and the 5th and 95th percentile of
         the runs, as strings.
     """
-    return (f"{100 * d['ok'].mean():.0f}", f"{d['runs'].mean():.0f}",
-            f"{np.percentile(d['runs'], 5):.0f}", f"{np.percentile(d['runs'], 95):.0f}")
+    return (
+        f"{100 * d['ok'].mean():.0f}",
+        f"{d['runs'].mean():.0f}",
+        f"{np.percentile(d['runs'], 5):.0f}",
+        f"{np.percentile(d['runs'], 95):.0f}",
+    )

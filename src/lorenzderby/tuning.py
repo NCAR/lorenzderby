@@ -120,8 +120,13 @@ class TargetLog:
         return np.isfinite(self.runs)
 
 
-def hits_from_trace(targets: Sequence[float], runs: np.ndarray, rmse: np.ndarray,
-                    phi_at: Callable[[int], np.ndarray], n: int) -> tuple[np.ndarray, np.ndarray]:
+def hits_from_trace(
+    targets: Sequence[float],
+    runs: np.ndarray,
+    rmse: np.ndarray,
+    phi_at: Callable[[int], np.ndarray],
+    n: int,
+) -> tuple[np.ndarray, np.ndarray]:
     """Find when a logged sequence of RMSE checks first met each target.
 
     Args:

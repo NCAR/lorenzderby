@@ -32,8 +32,12 @@ def _jac_t(x, w):
     n = len(x)
     out = np.empty(n)
     for j in range(n):
-        out[j] = (-w[j] + w[j - 1] * x[j - 2] - w[(j + 2) % n] * x[(j + 1) % n]
-                  + w[(j + 1) % n] * (x[(j + 2) % n] - x[j - 1]))
+        out[j] = (
+            -w[j]
+            + w[j - 1] * x[j - 2]
+            - w[(j + 2) % n] * x[(j + 1) % n]
+            + w[(j + 1) % n] * (x[(j + 2) % n] - x[j - 1])
+        )
     return out
 
 
@@ -76,8 +80,9 @@ def _adjoint_sweep():
     return sweep
 
 
-def misfit_gradient(problem: Problem, v: np.ndarray, x_init: np.ndarray | None = None
-                    ) -> np.ndarray:
+def misfit_gradient(
+    problem: Problem, v: np.ndarray, x_init: np.ndarray | None = None
+) -> np.ndarray:
     """Return the exact gradient of the misfit of one noisy run, 40 unknowns.
 
     One forward run and one reverse sweep, about three forward runs of

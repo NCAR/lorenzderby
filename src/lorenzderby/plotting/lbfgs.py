@@ -31,21 +31,35 @@ def make_figure(settings, results: dict, target: float = 1.0) -> Path:
     fig.subplots_adjust(left=0.205, right=0.955, top=0.82, bottom=0.08, wspace=0.98)
     for ax, prob in zip(axes, S.problems, strict=True):
         rows = ranking.earlier_rows(S.results_dir, prob, target, before="lbfgs")
-        rows += [(label, d, INK, True)
-                 for label, d, _ in exp.ranking_rows(S, results, prob, target, short=False)]
+        rows += [
+            (label, d, INK, True)
+            for label, d, _ in exp.ranking_rows(S, results, prob, target, short=False)
+        ]
         ranking.draw(ax, rows, S.reliable, target, label_size=9.5)
         ax.set_title(get_problem(prob).label, fontsize=11, fontweight="bold", loc="left", pad=18)
-    fig.suptitle(f"Every method tested, ranked by cost to reach RMSE {target:g}: "
-                 "Gjini et al. (2026) Lorenz-96 problems", fontsize=12.5, fontweight="bold",
-                 y=0.985)
-    fig.text(0.5, 0.945, f"{S.n_experiments} experiments each, every method at its tuned "
-             "setting. Marker: "
-             "mean; bar: 5th–95th percentile; experiments that miss the target count their full "
-             "cost. L-BFGS rows are shaded.\nFilled marker: reaches the target in at least "
-             f"{100 * S.reliable:.0f}% of experiments (above the dashed line); open: fewer. "
-             "Ensemble and plain SGD-style counts exclude one RMSE-check run per iteration, "
-             "as in the paper.",
-             ha="center", va="top", fontsize=8.5, color=MUTED, linespacing=1.4)
+    fig.suptitle(
+        f"Every method tested, ranked by cost to reach RMSE {target:g}: "
+        "Gjini et al. (2026) Lorenz-96 problems",
+        fontsize=12.5,
+        fontweight="bold",
+        y=0.985,
+    )
+    fig.text(
+        0.5,
+        0.945,
+        f"{S.n_experiments} experiments each, every method at its tuned "
+        "setting. Marker: "
+        "mean; bar: 5th–95th percentile; experiments that miss the target count their full "
+        "cost. L-BFGS rows are shaded.\nFilled marker: reaches the target in at least "
+        f"{100 * S.reliable:.0f}% of experiments (above the dashed line); open: fewer. "
+        "Ensemble and plain SGD-style counts exclude one RMSE-check run per iteration, "
+        "as in the paper.",
+        ha="center",
+        va="top",
+        fontsize=8.5,
+        color=MUTED,
+        linespacing=1.4,
+    )
     path = S.results_dir / "lbfgs.png"
     fig.savefig(path, dpi=170, facecolor="white")
     plt.close(fig)

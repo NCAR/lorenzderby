@@ -53,13 +53,17 @@ from lorenzderby.tables import print_rows, write_csv
 from lorenzderby.tuning import TargetLog, pick_best
 
 NAME = "precond_sgd"
-KEY_FIELDS = {p: ("variant", "jacobian_step", "step", "learning_rate", "directions", "seed")
-              for p in ("const", "grid")}
+KEY_FIELDS = {
+    p: ("variant", "jacobian_step", "step", "learning_rate", "directions", "seed")
+    for p in ("const", "grid")
+}
 CHUNKSIZE = 4
 VARIANTS = ("jacobian", "whitened", "random")
-LABELS = {"jacobian": "Precond. SGD, Jacobian gradient",
-          "whitened": "Precond. SGD, whitened random directions",
-          "random": "Precond. SGD, random directions"}
+LABELS = {
+    "jacobian": "Precond. SGD, Jacobian gradient",
+    "whitened": "Precond. SGD, whitened random directions",
+    "random": "Precond. SGD, random directions",
+}
 #: Marker and marker size of each variant in the figures.
 MARKERS = {"jacobian": ("*", 150), "whitened": ("^", 62), "random": ("v", 62)}
 
@@ -94,8 +98,10 @@ class Settings(MultiProblemSettings):
             The settings.
         """
         configs = common.read_configs(
-            raw["settings"], ("variant", "jacobian_step", "step", "learning_rate", "directions"),
-            (str, float, common.optional(float), float, int))
+            raw["settings"],
+            ("variant", "jacobian_step", "step", "learning_rate", "directions"),
+            (str, float, common.optional(float), float, int),
+        )
         return cls(**cls.common(raw), configs=configs, v_bound=float(raw["v_bound"]))
 
     def jacobian_steps(self, prob: str) -> tuple[float, ...]:
@@ -127,9 +133,9 @@ def run_job(settings: Settings, job: tuple) -> list:
     prob, variant, h_j, h, lr, k, seed = job
     P = get_problem(prob)
     np.random.seed(seed)
-    v = np.random.normal(0, 1, size=P.n)             # same start as LM and SGD
+    v = np.random.normal(0, 1, size=P.n)  # same start as LM and SGD
     c = CountedResidual(P)
-    sq2 = np.sqrt(2)                                 # the authors' r carries 1/sqrt(2)
+    sq2 = np.sqrt(2)  # the authors' r carries 1/sqrt(2)
     log, diverged = TargetLog(settings.targets, P.n), False
     with np.errstate(all="ignore"), warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -151,8 +157,7 @@ def run_job(settings: Settings, job: tuple) -> list:
             if variant == "jacobian":
                 step = H_inv @ (J.T @ r)
             elif variant == "whitened":
-                step = H_inv_sqrt @ random_direction_gradient(c.loss, v, h, k,
-                                                              transform=H_inv_sqrt)
+                step = H_inv_sqrt @ random_direction_gradient(c.loss, v, h, k, transform=H_inv_sqrt)
             else:
                 step = H_inv @ random_direction_gradient(c.loss, v, h, k)
             v = v - lr * step
@@ -160,10 +165,15 @@ def run_job(settings: Settings, job: tuple) -> list:
                 diverged = True
                 break
             r = sq2 * c.residual(v)
-    rec = dict(hit_runs=log.runs, hit_phi=log.phi, total_runs=c.runs, diverged=diverged,
-               rmse=np.array([t[1] for t in c.trace]),
-               runs_at=np.array([t[0] for t in c.trace]),
-               phi_end=np.full(P.n, np.nan) if diverged else P.to_phi(v))
+    rec = dict(
+        hit_runs=log.runs,
+        hit_phi=log.phi,
+        total_runs=c.runs,
+        diverged=diverged,
+        rmse=np.array([t[1] for t in c.trace]),
+        runs_at=np.array([t[0] for t in c.trace]),
+        phi_end=np.full(P.n, np.nan) if diverged else P.to_phi(v),
+    )
     return [(prob, (variant, h_j, h, lr, k, seed), rec)]
 
 
@@ -184,8 +194,14 @@ def summarise(settings: Settings, results: dict, prob: str, cfg: tuple, target: 
     return common.summarise(settings, results, prob, cfg, target, extra=("diverged",))
 
 
-def best(settings: Settings, results: dict, prob: str, variant: str, target: float,
-         h_j: float | None = None) -> dict:
+def best(
+    settings: Settings,
+    results: dict,
+    prob: str,
+    variant: str,
+    target: float,
+    h_j: float | None = None,
+) -> dict:
     """Return the summary of a variant at its tuned setting.
 
     Args:
@@ -199,8 +215,11 @@ def best(settings: Settings, results: dict, prob: str, variant: str, target: flo
     Returns:
         The summary of the setting the tuning rule prefers.
     """
-    cands = [summarise(settings, results, prob, cfg, target) for cfg in settings.configs[prob]
-             if cfg[0] == variant and (h_j is None or cfg[1] == h_j)]
+    cands = [
+        summarise(settings, results, prob, cfg, target)
+        for cfg in settings.configs[prob]
+        if cfg[0] == variant and (h_j is None or cfg[1] == h_j)
+    ]
     return pick_best(cands, settings.reliable)
 
 
@@ -240,14 +259,31 @@ def write_tables(settings: Settings, results: dict) -> None:
         results: The experiment's results.
     """
     S = settings
-    head = ("problem", "variant", "target_rmse", "tuned_setting", "success_pct", "mean_runs",
-            "p05_runs", "p95_runs", "diverged_pct", "median_rms_err")
+    head = (
+        "problem",
+        "variant",
+        "target_rmse",
+        "tuned_setting",
+        "success_pct",
+        "mean_runs",
+        "p05_runs",
+        "p95_runs",
+        "diverged_pct",
+        "median_rms_err",
+    )
     rows, full = [head], [head]
 
     def row(prob, variant, t, d):
         """Format the row of one setting."""
-        return (prob, variant, t, setting_label(d["cfg"]), *common.run_stats(d),
-                f"{100 * d['diverged'].mean():.0f}", f"{np.nanmedian(d['err']):.2f}")
+        return (
+            prob,
+            variant,
+            t,
+            setting_label(d["cfg"]),
+            *common.run_stats(d),
+            f"{100 * d['diverged'].mean():.0f}",
+            f"{np.nanmedian(d['err']):.2f}",
+        )
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -255,8 +291,11 @@ def write_tables(settings: Settings, results: dict) -> None:
             for variant in VARIANTS:
                 for t in S.targets:
                     rows.append(row(prob, variant, t, best(S, results, prob, variant, t)))
-                    full += [row(prob, variant, t, summarise(S, results, prob, cfg, t))
-                             for cfg in S.configs[prob] if cfg[0] == variant]
+                    full += [
+                        row(prob, variant, t, summarise(S, results, prob, cfg, t))
+                        for cfg in S.configs[prob]
+                        if cfg[0] == variant
+                    ]
     write_csv(S.results_dir / "precond_sgd_summary.csv", rows)
     path = write_csv(S.results_dir / "precond_sgd_all_settings.csv", full)
     print_rows(rows)

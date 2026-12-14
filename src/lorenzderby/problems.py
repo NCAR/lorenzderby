@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 
 import numpy as np
 
@@ -213,7 +213,7 @@ def _loadtxt(path) -> np.ndarray:
     return np.loadtxt(path, delimiter=",")
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_problem(name: str) -> Problem:
     """Build one of the two test problems from the reference code and data.
 

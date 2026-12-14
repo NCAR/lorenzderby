@@ -60,8 +60,10 @@ from lorenzderby.tables import print_rows, write_csv
 from lorenzderby.tuning import hits_from_trace, pick_best
 
 NAME = "lbfgs"
-KEY_FIELDS = {p: ("implementation", "gradient", "step", "learning_rate", "directions", "seed")
-              for p in ("const", "grid")}
+KEY_FIELDS = {
+    p: ("implementation", "gradient", "step", "learning_rate", "directions", "seed")
+    for p in ("const", "grid")
+}
 CHUNKSIZE = 2
 VARIANTS = tuple((i, g) for i in ("scipy", "fixed") for g in ("fd", "random", "jacobian"))
 IMPL = {"scipy": "L-BFGS-B (line search)", "fixed": "L-BFGS (fixed step)"}
@@ -102,11 +104,17 @@ class Settings(MultiProblemSettings):
             The settings.
         """
         configs = common.read_configs(
-            raw["settings"], ("implementation", "gradient", "step", "learning_rate", "directions"),
-            (str, str, float, common.optional(float), int))
-        return cls(**cls.common(raw), configs=configs, history=int(raw["history"]),
-                   run_cap={p: common.optional(int)(c) for p, c in raw["run_cap"].items()},
-                   v_bound=float(raw["v_bound"]))
+            raw["settings"],
+            ("implementation", "gradient", "step", "learning_rate", "directions"),
+            (str, str, float, common.optional(float), int),
+        )
+        return cls(
+            **cls.common(raw),
+            configs=configs,
+            history=int(raw["history"]),
+            run_cap={p: common.optional(int)(c) for p, c in raw["run_cap"].items()},
+            v_bound=float(raw["v_bound"]),
+        )
 
 
 def run_job(settings: Settings, job: tuple) -> list:
@@ -137,10 +145,10 @@ def run_job(settings: Settings, job: tuple) -> list:
         nonlocal J
         if c.runs >= cap or (c.trace and c.trace[-1][1] < strictest):
             raise Done("budget" if c.runs >= cap else "target")
-        r = sq2 * c.residual(v)                       # one run: loss and RMSE of this point
+        r = sq2 * c.residual(v)  # one run: loss and RMSE of this point
         if grad == "jacobian":
             if J is None:
-                J = sq2 * c.jac(v, "forward", h)      # n runs, once
+                J = sq2 * c.jac(v, "forward", h)  # n runs, once
             g = J.T @ r
         elif grad == "fd":
             g = coordinate_gradient(c.loss, v, h)
@@ -153,8 +161,13 @@ def run_job(settings: Settings, job: tuple) -> list:
         warnings.simplefilter("ignore")
         try:
             if impl == "scipy":
-                sol = minimize(loss_grad, v0, jac=True, method="L-BFGS-B",
-                               options=dict(maxiter=max_iter, maxfun=10 ** 7, maxcor=S.history))
+                sol = minimize(
+                    loss_grad,
+                    v0,
+                    jac=True,
+                    method="L-BFGS-B",
+                    options=dict(maxiter=max_iter, maxfun=10**7, maxcor=S.history),
+                )
                 end = "solver stopped" if sol.nit < max_iter else "iteration cap"
             else:
                 lbfgs_fixed(loss_grad, v0, lr, max_iter, history=S.history, v_bound=S.v_bound)
@@ -163,10 +176,18 @@ def run_job(settings: Settings, job: tuple) -> list:
             end = str(e)
     runs = np.array([t[0] for t in c.trace])
     rmse = np.array([t[1] for t in c.trace])
-    hit_runs, hit_phi = hits_from_trace(S.targets, runs, rmse, lambda i: P.to_phi(c.trace[i][2]),
-                                        P.n)
-    rec = dict(hit_runs=hit_runs, hit_phi=hit_phi, total_runs=c.runs, end=end, rmse=rmse,
-               runs_at=runs, phi_end=P.to_phi(c.trace[-1][2]))
+    hit_runs, hit_phi = hits_from_trace(
+        S.targets, runs, rmse, lambda i: P.to_phi(c.trace[i][2]), P.n
+    )
+    rec = dict(
+        hit_runs=hit_runs,
+        hit_phi=hit_phi,
+        total_runs=c.runs,
+        end=end,
+        rmse=rmse,
+        runs_at=runs,
+        phi_end=P.to_phi(c.trace[-1][2]),
+    )
     return [(prob, (impl, grad, h, lr, k, seed), rec)]
 
 
@@ -189,13 +210,16 @@ def summarise(settings: Settings, results: dict, prob: str, cfg: tuple, target: 
     out = common.summarise(settings, results, prob, cfg, target)
     recs = [results[prob][(*cfg, s)] for s in settings.seeds]
     ends = [str(r["end"]) for r in recs]
-    out.update(final=np.array([np.median(r["rmse"][-3:]) for r in recs]),
-               ends={e: ends.count(e) for e in sorted(set(ends))})
+    out.update(
+        final=np.array([np.median(r["rmse"][-3:]) for r in recs]),
+        ends={e: ends.count(e) for e in sorted(set(ends))},
+    )
     return out
 
 
-def best(settings: Settings, results: dict, prob: str, impl: str, grad: str,
-         target: float) -> dict | None:
+def best(
+    settings: Settings, results: dict, prob: str, impl: str, grad: str, target: float
+) -> dict | None:
     """Return the summary of a variant at its tuned setting.
 
     Args:
@@ -210,13 +234,17 @@ def best(settings: Settings, results: dict, prob: str, impl: str, grad: str,
         The summary of the setting the tuning rule prefers, or ``None`` if the
         variant was not run on that problem.
     """
-    cands = [summarise(settings, results, prob, cfg, target) for cfg in settings.configs[prob]
-             if cfg[0] == impl and cfg[1] == grad]
+    cands = [
+        summarise(settings, results, prob, cfg, target)
+        for cfg in settings.configs[prob]
+        if cfg[0] == impl and cfg[1] == grad
+    ]
     return pick_best(cands, settings.reliable)
 
 
-def ranking_rows(settings: Settings, results: dict, prob: str, target: float,
-                 short: bool = True) -> list[tuple]:
+def ranking_rows(
+    settings: Settings, results: dict, prob: str, target: float, short: bool = True
+) -> list[tuple]:
     """Return this experiment's rows for a ranking of methods.
 
     Args:
@@ -248,8 +276,9 @@ def setting_label(cfg: tuple) -> str:
         A short label such as ``"h=0.3 k=20 lr=0.5"``.
     """
     _, grad, h, lr, k = cfg
-    return (f"h={h:g}" + (f" k={k}" if grad == "random" else "")
-            + ("" if lr is None else f" lr={lr:g}"))
+    return (
+        f"h={h:g}" + (f" k={k}" if grad == "random" else "") + ("" if lr is None else f" lr={lr:g}")
+    )
 
 
 def write_tables(settings: Settings, results: dict) -> None:
@@ -260,15 +289,34 @@ def write_tables(settings: Settings, results: dict) -> None:
         results: The experiment's results.
     """
     S = settings
-    head = ("problem", "implementation", "gradient", "target_rmse", "tuned_setting",
-            "success_pct", "mean_runs", "p05_runs", "p95_runs", "median_final_rmse",
-            "median_rms_err", "how_runs_ended")
+    head = (
+        "problem",
+        "implementation",
+        "gradient",
+        "target_rmse",
+        "tuned_setting",
+        "success_pct",
+        "mean_runs",
+        "p05_runs",
+        "p95_runs",
+        "median_final_rmse",
+        "median_rms_err",
+        "how_runs_ended",
+    )
 
     def row(prob, d, t):
         """Format the row of one setting."""
-        return (prob, d["cfg"][0], d["cfg"][1], t, setting_label(d["cfg"]), *common.run_stats(d),
-                f"{np.nanmedian(d['final']):.2f}", f"{np.nanmedian(d['err']):.2f}",
-                "; ".join(f"{k} {v}" for k, v in d["ends"].items()))
+        return (
+            prob,
+            d["cfg"][0],
+            d["cfg"][1],
+            t,
+            setting_label(d["cfg"]),
+            *common.run_stats(d),
+            f"{np.nanmedian(d['final']):.2f}",
+            f"{np.nanmedian(d['err']):.2f}",
+            "; ".join(f"{k} {v}" for k, v in d["ends"].items()),
+        )
 
     rows, full = [head], [head]
     with warnings.catch_warnings():

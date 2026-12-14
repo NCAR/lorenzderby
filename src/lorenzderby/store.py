@@ -83,8 +83,13 @@ def _pack_field(values: list[Any]) -> tuple[str, np.ndarray, np.ndarray | None]:
     return "ragged", padded, lengths
 
 
-def save_results(path: Path | str, experiment: str, settings: dict, results: Results,
-                 key_fields: dict[str, tuple[str, ...]]) -> Path:
+def save_results(
+    path: Path | str,
+    experiment: str,
+    settings: dict,
+    results: Results,
+    key_fields: dict[str, tuple[str, ...]],
+) -> Path:
     """Write the results of an experiment.
 
     Args:
@@ -117,8 +122,12 @@ def save_results(path: Path | str, experiment: str, settings: dict, results: Res
             "keys": [[_plain(c) for c in k] for k in keys],
             "fields": fields,
         }
-    meta = {"format": FORMAT_VERSION, "experiment": experiment, "settings": settings,
-            "groups": groups}
+    meta = {
+        "format": FORMAT_VERSION,
+        "experiment": experiment,
+        "settings": settings,
+        "groups": groups,
+    }
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     with open(tmp, "wb") as fh:
@@ -127,8 +136,11 @@ def save_results(path: Path | str, experiment: str, settings: dict, results: Res
     readable = {
         **{k: meta[k] for k in ("format", "experiment", "settings")},
         "groups": {
-            g: {"key_fields": info["key_fields"], "runs": len(info["keys"]),
-                "fields": info["fields"]}
+            g: {
+                "key_fields": info["key_fields"],
+                "runs": len(info["keys"]),
+                "fields": info["fields"],
+            }
             for g, info in groups.items()
         },
     }

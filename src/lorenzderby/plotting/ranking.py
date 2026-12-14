@@ -18,9 +18,11 @@ from lorenzderby.tuning import is_reliable
 #: Experiments after ``fig5`` and ``fig6``, in the order they join the ranking.
 CHAIN = ("lm_wide_step", "precond_sgd", "emulators", "lbfgs", "shadowing", "eki_speedups")
 #: Shorter forms of long row labels.
-SHORT = {"Precond. SGD, whitened random directions": "Precond. SGD, whitened random dirs.",
-         "Precond. SGD, random directions": "Precond. SGD, random dirs.",
-         "Emulator: symmetry-aware quadratic": "Emulator: symmetry-aware"}
+SHORT = {
+    "Precond. SGD, whitened random directions": "Precond. SGD, whitened random dirs.",
+    "Precond. SGD, random directions": "Precond. SGD, random dirs.",
+    "Emulator: symmetry-aware quadratic": "Emulator: symmetry-aware",
+}
 
 
 def tuned_others(results_dir: Path) -> tuple[dict, tuple[str, ...], tuple[str, ...]]:
@@ -42,8 +44,9 @@ def tuned_others(results_dir: Path) -> tuple[dict, tuple[str, ...], tuple[str, .
     return others, s5.eki_methods, s5.grad_methods
 
 
-def earlier_rows(results_dir: Path, prob: str, target: float, before: str,
-                 count_check_run: bool = False) -> list[tuple]:
+def earlier_rows(
+    results_dir: Path, prob: str, target: float, before: str, count_check_run: bool = False
+) -> list[tuple]:
     """Collect the ranking rows of every experiment that precedes one.
 
     Args:
@@ -71,7 +74,7 @@ def earlier_rows(results_dir: Path, prob: str, target: float, before: str,
             d = dict(ok=d["ok"], runs=d["iters"] * (d["ne"] + 1))
         rows.append((m, d, COLORS[m], False))
     rows += [(m, others[prob][(m, target)], COLORS[m], False) for m in grad_methods]
-    for name in CHAIN[:CHAIN.index(before)]:
+    for name in CHAIN[: CHAIN.index(before)]:
         module = get_experiment(name)
         settings, results = load_results(name, results_dir)
         if prob in settings.problems:
@@ -104,16 +107,38 @@ def draw(ax, rows: list[tuple], reliable: float, target: float, label_size: floa
         if new:
             ax.axhspan(y - 0.5, y + 0.5, color=SHADE, zorder=0, lw=0)
             if "compute" in d:
-                ax.plot([d["runs"].mean(), d["compute"].mean()], [y, y], color=INK, lw=0.9,
-                        ls=(0, (1, 2)), zorder=2)
-                ax.scatter(d["compute"].mean(), y, s=46, marker="|", color=INK, linewidth=1.8,
-                           zorder=3)
+                ax.plot(
+                    [d["runs"].mean(), d["compute"].mean()],
+                    [y, y],
+                    color=INK,
+                    lw=0.9,
+                    ls=(0, (1, 2)),
+                    zorder=2,
+                )
+                ax.scatter(
+                    d["compute"].mean(), y, s=46, marker="|", color=INK, linewidth=1.8, zorder=3
+                )
         ax.plot([lo, hi], [y, y], color=colr, lw=1.8, solid_capstyle="round", zorder=2)
-        ax.scatter(d["runs"].mean(), y, s=70 if new else 48, zorder=4,
-                   marker="s" if new else "o", facecolor=colr if rel else "white",
-                   edgecolor="white" if rel else colr, linewidth=1 if rel else 1.6)
-        ax.text(1.02, y, f"{100 * d['ok'].mean():.0f}%", transform=ax.get_yaxis_transform(),
-                va="center", ha="left", fontsize=9, color=INK)
+        ax.scatter(
+            d["runs"].mean(),
+            y,
+            s=70 if new else 48,
+            zorder=4,
+            marker="s" if new else "o",
+            facecolor=colr if rel else "white",
+            edgecolor="white" if rel else colr,
+            linewidth=1 if rel else 1.6,
+        )
+        ax.text(
+            1.02,
+            y,
+            f"{100 * d['ok'].mean():.0f}%",
+            transform=ax.get_yaxis_transform(),
+            va="center",
+            ha="left",
+            fontsize=9,
+            color=INK,
+        )
     ax.axhline(len(rows) - n_rel - 0.5, color=MUTED, lw=0.8, ls=(0, (4, 3)))
     ax.set_yticks(ys, [SHORT.get(r[0], r[0]) for r in rows], fontsize=label_size)
     for tick, r in zip(ax.get_yticklabels(), rows, strict=True):
@@ -124,5 +149,13 @@ def draw(ax, rows: list[tuple], reliable: float, target: float, label_size: floa
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", length=0)
     ax.set_xlabel(f"Forward model runs to RMSE {target:g}")
-    ax.text(1.02, len(rows) - 0.25, "reached", transform=ax.get_yaxis_transform(),
-            va="bottom", ha="left", fontsize=8.5, color=MUTED)
+    ax.text(
+        1.02,
+        len(rows) - 0.25,
+        "reached",
+        transform=ax.get_yaxis_transform(),
+        va="bottom",
+        ha="left",
+        fontsize=8.5,
+        color=MUTED,
+    )

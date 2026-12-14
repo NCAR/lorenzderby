@@ -30,9 +30,12 @@ def pick_demo_seed(settings, eki: dict, grad: dict, lm: dict) -> int:
     for s in settings.seeds:
         ests = [eki[(m, 1.0)]["phi"][s] for m in settings.eki_methods]
         ests += [grad[(m, 1.0)]["phi"][s] for m in settings.grad_methods]
-        if (6.7 < lm[(s,)]["phi"] < 9.3 and lm[(s,)]["rmse"] > 1.2
-                and abs(lm[(s,)]["phi"] - truth) > 0.5
-                and all(np.isfinite(e) and 6.7 < e < 9.3 for e in ests)):
+        if (
+            6.7 < lm[(s,)]["phi"] < 9.3
+            and lm[(s,)]["rmse"] > 1.2
+            and abs(lm[(s,)]["phi"] - truth) > 0.5
+            and all(np.isfinite(e) and 6.7 < e < 9.3 for e in ests)
+        ):
             return s
     return 0
 
@@ -69,9 +72,18 @@ def make_figure(settings, results: dict) -> Path:
     is_grad = {m: m in S.grad_methods for m in methods}
 
     fig = plt.figure(figsize=(13, 10.4))
-    gs = fig.add_gridspec(5, 2, height_ratios=[1, 1, 1, 0.5, 2.6], width_ratios=[1, 1.05],
-                          hspace=0.36, wspace=0.2, left=0.075, right=0.985,
-                          top=0.875, bottom=0.075)
+    gs = fig.add_gridspec(
+        5,
+        2,
+        height_ratios=[1, 1, 1, 0.5, 2.6],
+        width_ratios=[1, 1.05],
+        hspace=0.36,
+        wspace=0.2,
+        left=0.075,
+        right=0.985,
+        top=0.875,
+        bottom=0.075,
+    )
     ax_a, ax_b, ax_c = (fig.add_subplot(gs[i, 0]) for i in range(3))
     ax_d = fig.add_subplot(gs[0:3, 1])
     ax_e = fig.add_subplot(gs[4, 0])
@@ -81,29 +93,44 @@ def make_figure(settings, results: dict) -> Path:
     bw = 0.105
     offs = (np.arange(len(methods)) - (len(methods) - 1) / 2) * bw
     offs = offs + np.where(np.arange(len(methods)) >= len(S.eki_methods), 0.03, -0.03)
-    panels = ((ax_a, "runs", "Model runs"), (ax_b, "iters", "Iterations"),
-              (ax_c, "per_iter", "Runs per iteration"))
+    panels = (
+        (ax_a, "runs", "Model runs"),
+        (ax_b, "iters", "Iterations"),
+        (ax_c, "per_iter", "Runs per iteration"),
+    )
     for ax, key, ylabel in panels:
         top = 0.0
         for j, m in enumerate(methods):
             for g, t in enumerate(S.targets):
                 d = stats[(m, t)]
                 val = np.mean(d[key])
-                ax.bar(g + offs[j], val, bw * 0.84, color=COLORS[m], linewidth=0,
-                       hatch="////" if is_grad[m] else None, edgecolor="white")
+                ax.bar(
+                    g + offs[j],
+                    val,
+                    bw * 0.84,
+                    color=COLORS[m],
+                    linewidth=0,
+                    hatch="////" if is_grad[m] else None,
+                    edgecolor="white",
+                )
                 top = max(top, val)
                 if key != "per_iter":
                     lo, hi = np.percentile(d[key], [5, 95])
                     ax.plot([g + offs[j]] * 2, [lo, hi], color=INK, lw=0.9, zorder=3)
                     for e in (lo, hi):
-                        ax.plot([g + offs[j] - 0.02, g + offs[j] + 0.02], [e, e],
-                                color=INK, lw=0.9, zorder=3)
+                        ax.plot(
+                            [g + offs[j] - 0.02, g + offs[j] + 0.02],
+                            [e, e],
+                            color=INK,
+                            lw=0.9,
+                            zorder=3,
+                        )
         ax.set_xticks(range(len(S.targets)), [f"{t:g}" for t in S.targets])
         ax.set_ylabel(ylabel)
         ax.grid(axis="x", visible=False)
         ax.tick_params(length=0)
         if key != "per_iter":
-            ax.set_ylim(0, top * 1.9)              # truncated, as in the paper
+            ax.set_ylim(0, top * 1.9)  # truncated, as in the paper
     ax_c.set_xlabel("Target RMSE")
     ax_c.set_yticks([0, 2, 4, 6])
 
@@ -115,12 +142,26 @@ def make_figure(settings, results: dict) -> Path:
     pts = [(m, stats[(m, 1.0)]["phi"][seed]) for m in methods] + [("LM", lm[(seed,)]["phi"])]
     for m, p in pts:
         v = (np.array([p]) - P.mu) / P.b_sqrt
-        ax_d.scatter(p, P.misfit(v) + 0.5 * v[0] ** 2, s=120, color=COLORS[m], zorder=4,
-                     marker="X" if m == "LM" else ("D" if is_grad.get(m) else "o"),
-                     edgecolor="white", linewidth=1.5)
+        ax_d.scatter(
+            p,
+            P.misfit(v) + 0.5 * v[0] ** 2,
+            s=120,
+            color=COLORS[m],
+            zorder=4,
+            marker="X" if m == "LM" else ("D" if is_grad.get(m) else "o"),
+            edgecolor="white",
+            linewidth=1.5,
+        )
     ax_d.axvline(truth, color=MUTED, lw=0.8, ls=(0, (4, 3)), zorder=0)
-    ax_d.text(truth + 0.02, 0.985, "truth", transform=ax_d.get_xaxis_transform(),
-              fontsize=8, color=MUTED, va="top")
+    ax_d.text(
+        truth + 0.02,
+        0.985,
+        "truth",
+        transform=ax_d.get_xaxis_transform(),
+        fontsize=8,
+        color=MUTED,
+        va="top",
+    )
     ax_d.set_xlabel(r"Forcing $\phi$")
     ax_d.set_ylabel("Loss function")
 
@@ -128,17 +169,24 @@ def make_figure(settings, results: dict) -> Path:
     rng = np.random.default_rng(0)
     rows = [*methods, "LM"]
     for i, m in enumerate(rows):
-        est = (np.array([lm[(s,)]["phi"] for s in S.seeds]) if m == "LM"
-               else stats[(m, 1.0)]["phi"])
-        ok = (np.array([lm[(s,)]["rmse"] < 1.0 for s in S.seeds]) if m == "LM"
-              else stats[(m, 1.0)]["ok"])
-        shown = np.clip(est, 1.0, 19.0)            # beyond the axis: drawn at its edge
+        est = np.array([lm[(s,)]["phi"] for s in S.seeds]) if m == "LM" else stats[(m, 1.0)]["phi"]
+        ok = (
+            np.array([lm[(s,)]["rmse"] < 1.0 for s in S.seeds])
+            if m == "LM"
+            else stats[(m, 1.0)]["ok"]
+        )
+        shown = np.clip(est, 1.0, 19.0)  # beyond the axis: drawn at its edge
         yy = i + rng.uniform(-0.28, 0.28, size=len(est))
         fin = np.isfinite(est)
-        ax_e.scatter(shown[fin & ok], yy[fin & ok], s=11, color=COLORS[m], alpha=0.75,
-                     linewidth=0)
-        ax_e.scatter(shown[fin & ~ok], yy[fin & ~ok], s=13, facecolor="none",
-                     edgecolor=COLORS[m], linewidth=0.8)
+        ax_e.scatter(shown[fin & ok], yy[fin & ok], s=11, color=COLORS[m], alpha=0.75, linewidth=0)
+        ax_e.scatter(
+            shown[fin & ~ok],
+            yy[fin & ~ok],
+            s=13,
+            facecolor="none",
+            edgecolor=COLORS[m],
+            linewidth=0.8,
+        )
         ax_e.text(19.6, i, f"{100 * ok.mean():.0f}%", va="center", ha="left", fontsize=9)
     ax_e.axvline(truth, color=MUTED, lw=0.8, ls=(0, (4, 3)), zorder=0)
     ax_e.set_yticks(range(len(rows)), rows)
@@ -156,56 +204,144 @@ def make_figure(settings, results: dict) -> Path:
     marks = {"SGD": "o", "SGD+mom": "s", "Adam": "D", "AdamW": "^"}
     for m in S.grad_methods:
         rate = [100 * sweep[h][(m, 1.2)]["ok"].mean() for h in hs]
-        ax_f.plot(xs, rate, color=COLORS[m], lw=2, marker=marks[m], ms=6.5,
-                  markeredgecolor="white", markeredgewidth=1, label=m, zorder=3)
-        ax_f.plot([x_exact], [100 * sweep[exp.EXACT][(m, 1.2)]["ok"].mean()], color=COLORS[m],
-                  marker=marks[m], ms=6.5, markeredgecolor="white", markeredgewidth=1,
-                  zorder=3, ls="none")
+        ax_f.plot(
+            xs,
+            rate,
+            color=COLORS[m],
+            lw=2,
+            marker=marks[m],
+            ms=6.5,
+            markeredgecolor="white",
+            markeredgewidth=1,
+            label=m,
+            zorder=3,
+        )
+        ax_f.plot(
+            [x_exact],
+            [100 * sweep[exp.EXACT][(m, 1.2)]["ok"].mean()],
+            color=COLORS[m],
+            marker=marks[m],
+            ms=6.5,
+            markeredgecolor="white",
+            markeredgewidth=1,
+            zorder=3,
+            ls="none",
+        )
         if m in S.noise_methods:
-            ax_f.plot([x_noise], [100 * sweep[exp.NOISE][(m, 1.2)]["ok"].mean()], ls="none",
-                      marker=marks[m], ms=6.5, markerfacecolor="white", zorder=3,
-                      markeredgecolor=COLORS[m], markeredgewidth=1.5)
+            ax_f.plot(
+                [x_noise],
+                [100 * sweep[exp.NOISE][(m, 1.2)]["ok"].mean()],
+                ls="none",
+                marker=marks[m],
+                ms=6.5,
+                markerfacecolor="white",
+                zorder=3,
+                markeredgecolor=COLORS[m],
+                markeredgewidth=1.5,
+            )
     lm_rate = 100 * np.mean([lm[(s,)]["rmse"] < 1.2 for s in S.seeds])
     ax_f.axhline(lm_rate, color=COLORS["LM"], lw=1.2, ls=(0, (4, 3)), zorder=2)
     ax_f.text(xs[-1] + 0.3, lm_rate + 2, "LM", color=INK, fontsize=9, ha="right", va="bottom")
     ax_f.axvline(-0.75, color=GRID, lw=1)
-    ax_f.set_xticks([x_noise, x_exact, *xs],
-                    ["noise\n(control)", "exact\n(tangent-\nlinear)", *[f"{h:g}" for h in hs]])
+    ax_f.set_xticks(
+        [x_noise, x_exact, *xs],
+        ["noise\n(control)", "exact\n(tangent-\nlinear)", *[f"{h:g}" for h in hs]],
+    )
     ax_f.set_xlim(-3.8, xs[-1] + 0.4)
     ax_f.set_ylim(-3, 105)
-    ax_f.set_xlabel(r"Gradient source: none, exact, or finite difference of half-width $h$ "
-                    r"(units of $\phi$)")
+    ax_f.set_xlabel(
+        r"Gradient source: none, exact, or finite difference of half-width $h$ "
+        r"(units of $\phi$)"
+    )
     ax_f.set_ylabel("Experiments reaching RMSE 1.2 (%)")
     ax_f.legend(loc="center", bbox_to_anchor=(0.66, 0.4), fontsize=9, handlelength=1.8)
-    ax_f.annotate(f"panels (a)–(e)\nuse h = {S.h_main:g}", xy=(hs.index(S.h_main), 97),
-                  xytext=(hs.index(S.h_main) + 0.5, 72), ha="center", fontsize=8, color=MUTED,
-                  arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+    ax_f.annotate(
+        f"panels (a)–(e)\nuse h = {S.h_main:g}",
+        xy=(hs.index(S.h_main), 97),
+        xytext=(hs.index(S.h_main) + 0.5, 72),
+        ha="center",
+        fontsize=8,
+        color=MUTED,
+        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8),
+    )
 
-    tag_panels({
-        ax_a: ("(a)", f"mean of {n_exp} experiments; whiskers: 5th–95th percentile "
-                      "(y-axis truncated)"),
-        ax_b: ("(b)", ""),
-        ax_c: ("(c)", "ensemble methods: optimal $n_e$;  SGD-style: 2 runs per "
-                      "finite-difference gradient"),
-        ax_d: ("(d)", f"one experiment (seed {seed}), target RMSE 1; markers: final "
-                      "estimates at a fresh loss sample"),
-        ax_e: ("(e)", f"{n_exp} experiments, target RMSE 1; filled = reached, open = not "
-                      f"reached in {S.max_iter} iterations"),
-        ax_f: ("(f)", "which gradient? open markers: Adam/AdamW fed pure noise "
-                      "(random-walk baseline)"),
-    }, narrow=(ax_a, ax_b, ax_c, ax_e))
+    tag_panels(
+        {
+            ax_a: (
+                "(a)",
+                f"mean of {n_exp} experiments; whiskers: 5th–95th percentile (y-axis truncated)",
+            ),
+            ax_b: ("(b)", ""),
+            ax_c: (
+                "(c)",
+                "ensemble methods: optimal $n_e$;  SGD-style: 2 runs per "
+                "finite-difference gradient",
+            ),
+            ax_d: (
+                "(d)",
+                f"one experiment (seed {seed}), target RMSE 1; markers: final "
+                "estimates at a fresh loss sample",
+            ),
+            ax_e: (
+                "(e)",
+                f"{n_exp} experiments, target RMSE 1; filled = reached, open = not "
+                f"reached in {S.max_iter} iterations",
+            ),
+            ax_f: (
+                "(f)",
+                "which gradient? open markers: Adam/AdamW fed pure noise (random-walk baseline)",
+            ),
+        },
+        narrow=(ax_a, ax_b, ax_c, ax_e),
+    )
 
-    handles = [Patch(facecolor=COLORS[m], edgecolor="white", linewidth=0,
-                     hatch="////" if is_grad[m] else None, label=m) for m in methods]
-    handles.append(Line2D([], [], marker="X", ls="none", ms=9, color=COLORS["LM"],
-                          markeredgecolor="white", label="LM"))
-    fig.legend(handles=handles, loc="upper center", ncol=len(handles), fontsize=10,
-               bbox_to_anchor=(0.5, 0.95), columnspacing=1.6, handlelength=1.6)
-    fig.suptitle("Lorenz-96 constant-forcing race (Gjini et al. 2026, Fig. 5) with "
-                 "SGD-style optimizers added", fontsize=13, fontweight="bold", y=0.985)
-    fig.text(0.5, 0.957, "Ensemble methods: solid bars, round markers.  SGD-style "
-             "optimizers (finite-difference gradients): hatched bars, diamond markers.",
-             ha="center", fontsize=9, color=MUTED)
+    handles = [
+        Patch(
+            facecolor=COLORS[m],
+            edgecolor="white",
+            linewidth=0,
+            hatch="////" if is_grad[m] else None,
+            label=m,
+        )
+        for m in methods
+    ]
+    handles.append(
+        Line2D(
+            [],
+            [],
+            marker="X",
+            ls="none",
+            ms=9,
+            color=COLORS["LM"],
+            markeredgecolor="white",
+            label="LM",
+        )
+    )
+    fig.legend(
+        handles=handles,
+        loc="upper center",
+        ncol=len(handles),
+        fontsize=10,
+        bbox_to_anchor=(0.5, 0.95),
+        columnspacing=1.6,
+        handlelength=1.6,
+    )
+    fig.suptitle(
+        "Lorenz-96 constant-forcing race (Gjini et al. 2026, Fig. 5) with "
+        "SGD-style optimizers added",
+        fontsize=13,
+        fontweight="bold",
+        y=0.985,
+    )
+    fig.text(
+        0.5,
+        0.957,
+        "Ensemble methods: solid bars, round markers.  SGD-style "
+        "optimizers (finite-difference gradients): hatched bars, diamond markers.",
+        ha="center",
+        fontsize=9,
+        color=MUTED,
+    )
     path = S.results_dir / "fig5.png"
     fig.savefig(path, dpi=170, facecolor="white")
     plt.close(fig)

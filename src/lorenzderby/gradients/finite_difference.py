@@ -56,8 +56,9 @@ def coordinate_gradient(loss: Loss, v: np.ndarray, h: float) -> np.ndarray:
     return g
 
 
-def random_direction_gradient(loss: Loss, v: np.ndarray, h: float, k: int,
-                              transform: np.ndarray | None = None) -> np.ndarray:
+def random_direction_gradient(
+    loss: Loss, v: np.ndarray, h: float, k: int, transform: np.ndarray | None = None
+) -> np.ndarray:
     """Estimate a gradient from central differences along random sign vectors.
 
     This is simultaneous-perturbation stochastic approximation (SPSA): for

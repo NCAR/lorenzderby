@@ -75,12 +75,12 @@ def _assemble(Xm, F, dt, alpha):
             A[j, j - 1] = x[(j + 1) % n] - x[j - 2]
         for j in range(n):
             for k in range(n):
-                D[j, k] = F[i, j] * F[i, k] / alpha ** 2
+                D[j, k] = F[i, j] * F[i, k] / alpha**2
                 L[j, k] = (Ap[k, j] - A[j, k]) / (2 * dt)
-            D[j, j] += 2.0 / dt ** 2
-            L[j, j] -= 1.0 / dt ** 2
+            D[j, j] += 2.0 / dt**2
+            L[j, j] -= 1.0 / dt**2
         for j in range(n):
-            for c in (j, (j + 1) % n, (j - 2) % n, (j - 1) % n):      # non-zeros of row j
+            for c in (j, (j + 1) % n, (j - 2) % n, (j - 1) % n):  # non-zeros of row j
                 a = A[j, c]
                 for k in (c, (c - 1) % n, (c + 2) % n, (c + 1) % n):  # rows with a non-zero in c
                     D[j, k] += 0.5 * a * A[k, c]
@@ -118,8 +118,9 @@ def jacobian_product(x: np.ndarray, z: np.ndarray) -> np.ndarray:
     Returns:
         The products, with the shape of ``z``.
     """
-    return (-z + _roll(x, 1) * (_roll(z, -1) - _roll(z, 2))
-            + (_roll(x, -1) - _roll(x, 2)) * _roll(z, 1))
+    return (
+        -z + _roll(x, 1) * (_roll(z, -1) - _roll(z, 2)) + (_roll(x, -1) - _roll(x, 2)) * _roll(z, 1)
+    )
 
 
 def jacobian_transpose_product(x: np.ndarray, w: np.ndarray) -> np.ndarray:
@@ -132,8 +133,12 @@ def jacobian_transpose_product(x: np.ndarray, w: np.ndarray) -> np.ndarray:
     Returns:
         The products, with the shape of ``w``.
     """
-    return (-w + _roll(x, 2) * _roll(w, 1) - _roll(x, -1) * _roll(w, -2)
-            + (_roll(x, -2) - _roll(x, 1)) * _roll(w, -1))
+    return (
+        -w
+        + _roll(x, 2) * _roll(w, 1)
+        - _roll(x, -1) * _roll(w, -2)
+        + (_roll(x, -2) - _roll(x, 1)) * _roll(w, -1)
+    )
 
 
 class LSS:
@@ -163,10 +168,11 @@ class LSS:
         self.m, self.n, self.dt, self.alpha = len(W) - 1, W.shape[1], dt, alpha
         self.Xm = np.ascontiguousarray(0.5 * (W[1:] + W[:-1]))
         self.F = np.ascontiguousarray((W[1:] - W[:-1]) / dt)
-        self.chol = cholesky_banded(_assemble(self.Xm, self.F, dt, alpha), lower=True,
-                                    overwrite_ab=True, check_finite=False)
-        self.mean, self.m2 = self.Xm.mean(0), (self.Xm ** 2).mean(0)
-        self.std = np.sqrt(self.m2 - self.mean ** 2)
+        self.chol = cholesky_banded(
+            _assemble(self.Xm, self.F, dt, alpha), lower=True, overwrite_ab=True, check_finite=False
+        )
+        self.mean, self.m2 = self.Xm.mean(0), (self.Xm**2).mean(0)
+        self.std = np.sqrt(self.m2 - self.mean**2)
 
     def _solve(self, rhs: np.ndarray) -> np.ndarray:
         """Solve with the factorised Schur complement.
@@ -195,13 +201,12 @@ class LSS:
         w = self._solve(np.tile(b_par, (m, 1))).reshape(m, n, -1)
         Atw = jacobian_transpose_product(x, w)
         v = np.zeros((m + 1, n, w.shape[2]))
-        v[:-1] += -w / self.dt - 0.5 * Atw                                # E_i^T w_i
-        v[1:] += w / self.dt - 0.5 * Atw                                  # G_i^T w_i
-        eta = -np.einsum("ik,ikp->ip", self.F, w) / self.alpha ** 2
+        v[:-1] += -w / self.dt - 0.5 * Atw  # E_i^T w_i
+        v[1:] += w / self.dt - 0.5 * Atw  # G_i^T w_i
+        eta = -np.einsum("ik,ikp->ip", self.F, w) / self.alpha**2
         vm = 0.5 * (v[1:] + v[:-1])
         dmean = vm.mean(0) + (eta.T @ (self.Xm - self.mean)).T / m
-        dm2 = (np.einsum("ik,ikp->kp", 2 * self.Xm, vm) / m
-               + (eta.T @ (self.Xm ** 2 - self.m2)).T / m)
+        dm2 = np.einsum("ik,ikp->kp", 2 * self.Xm, vm) / m + (eta.T @ (self.Xm**2 - self.m2)).T / m
         return np.r_[dmean, (dm2 - 2 * self.mean[:, None] * dmean) / (2 * self.std[:, None])]
 
     def gradient(self, a: np.ndarray, b_par: np.ndarray) -> np.ndarray:
@@ -222,12 +227,15 @@ class LSS:
         p_m2 = a[n:] / (2 * self.std)
         p_mean = a[:n] - a[n:] * self.mean / self.std
         q = (p_mean[None] + 2 * self.Xm * p_m2[None]) / m
-        r = ((self.Xm - self.mean) @ p_mean + (self.Xm ** 2 - self.m2) @ p_m2) / m
+        r = ((self.Xm - self.mean) @ p_mean + (self.Xm**2 - self.m2) @ p_m2) / m
         z = np.zeros((m + 1, n))
         z[:-1] += 0.5 * q
         z[1:] += 0.5 * q
-        c = ((z[1:] - z[:-1]) / self.dt - 0.5 * jacobian_product(self.Xm, z[:-1] + z[1:])
-             - self.F * (r / self.alpha ** 2)[:, None])                  # E z_i + G z_(i+1) - ...
+        c = (
+            (z[1:] - z[:-1]) / self.dt
+            - 0.5 * jacobian_product(self.Xm, z[:-1] + z[1:])
+            - self.F * (r / self.alpha**2)[:, None]
+        )  # E z_i + G z_(i+1) - ...
         return b_par.T @ self._solve(c.reshape(-1)).reshape(m, n).sum(0)
 
 
@@ -247,7 +255,7 @@ def run_model(problem: Problem, v: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         ``(80,)``.
     """
     P = problem
-    rk4 = reference.load().grid_model.runge_kutta_v     # the integrator with a vector forcing
+    rk4 = reference.load().grid_model.runge_kutta_v  # the integrator with a vector forcing
     x_init = P.x0 + P.ic_cov_sqrt @ np.random.normal(0, 1, size=len(P.x0))
-    W = rk4(P.forcing(v), x_init, P.dt, P.t_sim)[int(P.spinup / P.dt):]
+    W = rk4(P.forcing(v), x_init, P.dt, P.t_sim)[int(P.spinup / P.dt) :]
     return W, P.r_sqrt_inv @ (np.r_[W.mean(0), W.std(0, ddof=1)] - P.y)

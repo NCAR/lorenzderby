@@ -13,12 +13,13 @@ from collections.abc import Callable, Sequence
 import numpy as np
 
 
-class Done(Exception):  # noqa: N818 - a signal, not an error
+class Done(Exception):
     """Raised to end an optimisation early: target met, budget spent or diverged."""
 
 
-def two_loop(g: np.ndarray, S: Sequence[np.ndarray], Y: Sequence[np.ndarray], gamma: float
-             ) -> np.ndarray:
+def two_loop(
+    g: np.ndarray, S: Sequence[np.ndarray], Y: Sequence[np.ndarray], gamma: float
+) -> np.ndarray:
     """Return the L-BFGS search direction by the two-loop recursion.
 
     Args:
@@ -42,9 +43,14 @@ def two_loop(g: np.ndarray, S: Sequence[np.ndarray], Y: Sequence[np.ndarray], ga
     return -q
 
 
-def lbfgs_fixed(loss_grad: Callable[[np.ndarray], tuple[float, np.ndarray]], v: np.ndarray,
-                lr: float, max_iter: int, history: int = 10, v_bound: float = 50.0
-                ) -> np.ndarray:
+def lbfgs_fixed(
+    loss_grad: Callable[[np.ndarray], tuple[float, np.ndarray]],
+    v: np.ndarray,
+    lr: float,
+    max_iter: int,
+    history: int = 10,
+    v_bound: float = 50.0,
+) -> np.ndarray:
     """Minimise a function with fixed-step L-BFGS.
 
     Args:

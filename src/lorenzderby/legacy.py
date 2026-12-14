@@ -86,12 +86,19 @@ def _fig5(old: dict, settings) -> store.Results:
     eki = {}
     for (method, target, seed), rows in old["eki"].items():
         for ne, runs, reached, phi in rows:
-            eki[(method, target, int(ne), seed)] = dict(runs=float(runs), reached=bool(reached),
-                                                        phi=float(phi))
-    lm = {(seed,): dict(phi0=float(r["phi0"]), phi=float(r["phi"]), nfev=int(r["nfev"]),
-                        rmse=float(r["rmse"])) for seed, r in old["lm"].items()}
-    grad = {key: dict(phi=r["phi"], rmse=r["rmse"], diverged=bool(r["diverged"]))
-            for key, r in old["grad"].items()}
+            eki[(method, target, int(ne), seed)] = dict(
+                runs=float(runs), reached=bool(reached), phi=float(phi)
+            )
+    lm = {
+        (seed,): dict(
+            phi0=float(r["phi0"]), phi=float(r["phi"]), nfev=int(r["nfev"]), rmse=float(r["rmse"])
+        )
+        for seed, r in old["lm"].items()
+    }
+    grad = {
+        key: dict(phi=r["phi"], rmse=r["rmse"], diverged=bool(r["diverged"]))
+        for key, r in old["grad"].items()
+    }
     return {"eki": eki, "lm": lm, "grad": grad}
 
 
@@ -110,13 +117,18 @@ def _fig6(old: dict, settings) -> store.Results:
     for (method, seed), rows in old["eki"].items():
         for r in rows:
             eki[(method, int(r["ne"]), seed)] = dict(rmse=r["rmse"], phi=r["phi"])
-    lm = {(seed,): dict(phi=r["phi"], nfev=int(r["nfev"]), rmse=float(r["rmse"]),
-                        moved=float(r["moved"])) for seed, r in old["lm"].items()}
+    lm = {
+        (seed,): dict(
+            phi=r["phi"], nfev=int(r["nfev"]), rmse=float(r["rmse"]), moved=float(r["moved"])
+        )
+        for seed, r in old["lm"].items()
+    }
     grad = {}
     for key, r in old["grad"].items():
         hit, hit_phi = _hit_estimates(r["at_hit"], settings.targets, n)
-        grad[key] = dict(rmse=r["rmse"], hit=hit, hit_phi=hit_phi, last=r["last"],
-                         diverged=bool(r["diverged"]))
+        grad[key] = dict(
+            rmse=r["rmse"], hit=hit, hit_phi=hit_phi, last=r["last"], diverged=bool(r["diverged"])
+        )
     return {"eki": eki, "lm": lm, "grad": grad}
 
 
@@ -159,10 +171,15 @@ def _eki_speedups(old: dict, settings) -> store.Results:
     """
     out = {}
     for key, r in old.items():
-        key = key if len(key) == 5 else ("TEKI", *key)       # oldest caches held TEKI only
+        key = key if len(key) == 5 else ("TEKI", *key)  # oldest caches held TEKI only
         hit, hit_phi = _hit_estimates(r["hit"], settings.targets, 40)
-        out[key] = dict(rmse=r["rmse"], hit=hit, hit_phi=hit_phi, diverged=bool(r["diverged"]),
-                        phi_end=r["phi_end"])
+        out[key] = dict(
+            rmse=r["rmse"],
+            hit=hit,
+            hit_phi=hit_phi,
+            diverged=bool(r["diverged"]),
+            phi_end=r["phi_end"],
+        )
     return {"grid": out}
 
 
@@ -201,8 +218,9 @@ def convert(name: str, results_dir: Path | str, configs_dir: Path | str) -> Path
     with open(source, "rb") as fh:
         old = pickle.load(fh)
     results = CONVERTERS[name](old, settings)
-    path = store.save_results(store.results_path(results_dir, name), name, settings.raw, results,
-                              module.KEY_FIELDS)
+    path = store.save_results(
+        store.results_path(results_dir, name), name, settings.raw, results, module.KEY_FIELDS
+    )
     if name == "shadowing" and (results_dir / LEGACY_CHECK).exists():
         with open(results_dir / LEGACY_CHECK, "rb") as fh:
             check = pickle.load(fh)

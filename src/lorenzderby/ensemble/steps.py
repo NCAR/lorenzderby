@@ -99,14 +99,20 @@ def make_context(problem: Problem) -> EnsembleContext:
     n = problem.n
     n_g = 3 * n
     sigma = np.zeros((n_g, n_g))
-    sigma[:2 * n, :2 * n], sigma[2 * n:, 2 * n:] = problem.R, problem.B
+    sigma[: 2 * n, : 2 * n], sigma[2 * n :, 2 * n :] = problem.R, problem.B
     sigma_sqrt = np.zeros((n_g, n_g))
     r_sqrt = np.linalg.cholesky(problem.R)
-    sigma_sqrt[:2 * n, :2 * n], sigma_sqrt[2 * n:, 2 * n:] = r_sqrt, problem.b_sqrt
+    sigma_sqrt[: 2 * n, : 2 * n], sigma_sqrt[2 * n :, 2 * n :] = r_sqrt, problem.b_sqrt
     w, V = np.linalg.eigh(sigma)
-    return EnsembleContext(problem=problem, n=n, sigma=sigma, sigma_sqrt=sigma_sqrt,
-                           sigma_isqrt=(V / np.sqrt(w)) @ V.T, r_sqrt=r_sqrt,
-                           z=np.r_[problem.y, problem.mu])
+    return EnsembleContext(
+        problem=problem,
+        n=n,
+        sigma=sigma,
+        sigma_sqrt=sigma_sqrt,
+        sigma_isqrt=(V / np.sqrt(w)) @ V.T,
+        r_sqrt=r_sqrt,
+        z=np.r_[problem.y, problem.mu],
+    )
 
 
 def model_runs(ctx: EnsembleContext, points: np.ndarray) -> np.ndarray:
@@ -120,12 +126,14 @@ def model_runs(ctx: EnsembleContext, points: np.ndarray) -> np.ndarray:
         ``[G(phi); phi]`` for every member, shape ``(3 n, members)``.
     """
     P = ctx.problem
-    return np.vstack([np.array([P.forward(points[:, j], *P.args)
-                                for j in range(points.shape[1])]).T, points])
+    return np.vstack(
+        [np.array([P.forward(points[:, j], *P.args) for j in range(points.shape[1])]).T, points]
+    )
 
 
-def teki_step(ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.ndarray | None
-              ) -> tuple[np.ndarray, np.ndarray]:
+def teki_step(
+    ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.ndarray | None
+) -> tuple[np.ndarray, np.ndarray]:
     """Take one TEKI iteration.
 
     Args:
@@ -142,12 +150,13 @@ def teki_step(ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.nda
     g = model_runs(ctx, phi)
     C = ensemble_covariance(g, variant, taper, n)
     eta = ctx.sigma_sqrt @ np.random.normal(0, 1, size=g.shape)
-    phi = phi + C[2 * n:] @ np.linalg.solve(C + ctx.sigma, ctx.z[:, None] + eta - g)
+    phi = phi + C[2 * n :] @ np.linalg.solve(C + ctx.sigma, ctx.z[:, None] + eta - g)
     return phi, phi.mean(1)
 
 
-def iekf_step(ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.ndarray | None
-              ) -> tuple[np.ndarray, np.ndarray]:
+def iekf_step(
+    ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.ndarray | None
+) -> tuple[np.ndarray, np.ndarray]:
     """Take one IEKF iteration.
 
     Args:
@@ -164,17 +173,25 @@ def iekf_step(ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.nda
     ne = phi.shape[1]
     g = model_runs(ctx, phi)
     C = ensemble_covariance(g, variant, taper, n)
-    H = np.linalg.solve(C[2 * n:, 2 * n:], C[2 * n:, :2 * n]).T
+    H = np.linalg.solve(C[2 * n :, 2 * n :], C[2 * n :, : 2 * n]).T
     mu_j = P.mu[:, None] + np.sqrt(2) * P.b_sqrt @ np.random.normal(0, 1, size=(n, ne))
-    A = (P.y[:, None] + np.sqrt(2) * ctx.r_sqrt @ np.random.normal(0, 1, size=(2 * n, ne))
-         - g[:2 * n] - H @ (mu_j - phi))
+    A = (
+        P.y[:, None]
+        + np.sqrt(2) * ctx.r_sqrt @ np.random.normal(0, 1, size=(2 * n, ne))
+        - g[: 2 * n]
+        - H @ (mu_j - phi)
+    )
     phi = mu_j + P.B @ H.T @ np.linalg.solve(H @ P.B @ H.T + P.R, A)
     return phi, phi.mean(1)
 
 
-def uki_step(ctx: EnsembleContext, state: tuple[np.ndarray, np.ndarray], variant: str,
-             taper: np.ndarray | None, r: int
-             ) -> tuple[tuple[np.ndarray, np.ndarray], np.ndarray]:
+def uki_step(
+    ctx: EnsembleContext,
+    state: tuple[np.ndarray, np.ndarray],
+    variant: str,
+    taper: np.ndarray | None,
+    r: int,
+) -> tuple[tuple[np.ndarray, np.ndarray], np.ndarray]:
     """Take one UKI iteration with ``r`` random sigma-point pairs.
 
     The covariance ``C`` is taken about the central run. The mean is updated
@@ -200,7 +217,7 @@ def uki_step(ctx: EnsembleContext, state: tuple[np.ndarray, np.ndarray], variant
     m, P = state
     try:
         L = np.linalg.cholesky(P)
-    except np.linalg.LinAlgError:              # rank-deficient P (plain, r < n)
+    except np.linalg.LinAlgError:  # rank-deficient P (plain, r < n)
         w, V = np.linalg.eigh(P)
         L = V * np.sqrt(np.clip(w, 0, None))
     S = L if r == n else L @ np.linalg.qr(np.random.normal(0, 1, size=(n, r)))[0]
@@ -210,14 +227,15 @@ def uki_step(ctx: EnsembleContext, state: tuple[np.ndarray, np.ndarray], variant
     C_gain = C
     if variant == "pooled-total":
         C_gain = structured(about_overall_mean(g, n), 2 * r + 1 - 1 / n, variant, taper, n)
-    K = np.linalg.solve(C_gain + ctx.sigma, C_gain[:, 2 * n:]).T
+    K = np.linalg.solve(C_gain + ctx.sigma, C_gain[:, 2 * n :]).T
     m = m + K @ (ctx.z - g[:, 0])
-    P = C[2 * n:, 2 * n:] - K @ C[:, 2 * n:] - C[2 * n:] @ K.T + K @ (C + ctx.sigma) @ K.T
+    P = C[2 * n :, 2 * n :] - K @ C[:, 2 * n :] - C[2 * n :] @ K.T + K @ (C + ctx.sigma) @ K.T
     return (m, 0.5 * (P + P.T)), m
 
 
-def etki_step(ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.ndarray | None
-              ) -> tuple[np.ndarray, np.ndarray]:
+def etki_step(
+    ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.ndarray | None
+) -> tuple[np.ndarray, np.ndarray]:
     """Take one ETKI iteration in gain form.
 
     With the plain sample covariance this is the paper's symmetric transform
@@ -241,11 +259,11 @@ def etki_step(ctx: EnsembleContext, phi: np.ndarray, variant: str, taper: np.nda
     gbar = g.mean(1)
     D = g - gbar[:, None]
     C = ensemble_covariance(g, variant, taper, n)
-    m = phi.mean(1) + C[2 * n:] @ np.linalg.solve(C + ctx.sigma, ctx.z - gbar)
+    m = phi.mean(1) + C[2 * n :] @ np.linalg.solve(C + ctx.sigma, ctx.z - gbar)
     w, V = np.linalg.eigh(ctx.sigma_isqrt @ C @ ctx.sigma_isqrt + np.eye(ctx.n_g))
     s = np.sqrt(np.clip(w, 1.0, None))
     M = ctx.sigma_isqrt @ (V / (s * (s + 1))) @ V.T @ ctx.sigma_isqrt
-    phi = m[:, None] + D[2 * n:] - C[2 * n:] @ (M @ D)
+    phi = m[:, None] + D[2 * n :] - C[2 * n :] @ (M @ D)
     return phi, m
 
 
@@ -272,9 +290,9 @@ def local_domains(ctx: EnsembleContext, c: float) -> list[tuple[np.ndarray, np.n
     return out
 
 
-def etki_local_step(ctx: EnsembleContext, phi: np.ndarray,
-                    domains: list[tuple[np.ndarray, np.ndarray]]
-                    ) -> tuple[np.ndarray, np.ndarray]:
+def etki_local_step(
+    ctx: EnsembleContext, phi: np.ndarray, domains: list[tuple[np.ndarray, np.ndarray]]
+) -> tuple[np.ndarray, np.ndarray]:
     """Take one ETKI iteration with a local analysis at each grid point.
 
     The forcing at each grid point gets its own ensemble transform, computed
@@ -300,6 +318,7 @@ def etki_local_step(ctx: EnsembleContext, phi: np.ndarray,
         w, V = np.linalg.eigh(np.eye(ne) + A @ D[idx])
         w = np.clip(w, 1.0, None)
         T = (V / w) @ V.T @ (A @ (ctx.z[idx] - gbar[idx]))[:, None] + np.sqrt(ne - 1) * (
-            V / np.sqrt(w)) @ V.T
+            V / np.sqrt(w)
+        ) @ V.T
         new[point] = phi[point].mean() + D[2 * n + point] @ T
     return new, new.mean(1)

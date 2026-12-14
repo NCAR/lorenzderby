@@ -47,8 +47,11 @@ from lorenzderby.tuning import TargetLog, pick_best
 NAME = "emulators"
 KEY_FIELDS = {p: ("emulator", "n0", "extra_runs", "inner", "seed") for p in ("const", "grid")}
 CHUNKSIZE = 2
-LABELS = {"gp": "Emulator: Gaussian process", "linear": "Emulator: linear",
-          "symmetric": "Emulator: symmetry-aware quadratic"}
+LABELS = {
+    "gp": "Emulator: Gaussian process",
+    "linear": "Emulator: linear",
+    "symmetric": "Emulator: symmetry-aware quadratic",
+}
 #: Marker and marker size of each emulator in the figures.
 MARKERS = {"gp": ("s", 52), "linear": ("<", 62), "symmetric": ("P", 80)}
 
@@ -88,11 +91,18 @@ class Settings(MultiProblemSettings):
         Returns:
             The settings.
         """
-        configs = common.read_configs(raw["settings"], ("emulator", "n0", "extra_runs", "inner"),
-                                      (str, int, int, str))
-        return cls(**cls.common(raw), configs=configs, max_rounds=int(raw["max_rounds"]),
-                   sigma_local=float(raw["sigma_local"]), window=int(raw["symmetric_window"]),
-                   adam_steps=int(raw["adam"]["steps"]), adam_lr=float(raw["adam"]["learning_rate"]))
+        configs = common.read_configs(
+            raw["settings"], ("emulator", "n0", "extra_runs", "inner"), (str, int, int, str)
+        )
+        return cls(
+            **cls.common(raw),
+            configs=configs,
+            max_rounds=int(raw["max_rounds"]),
+            sigma_local=float(raw["sigma_local"]),
+            window=int(raw["symmetric_window"]),
+            adam_steps=int(raw["adam"]["steps"]),
+            adam_lr=float(raw["adam"]["learning_rate"]),
+        )
 
 
 def run_job(settings: Settings, job: tuple) -> list:
@@ -115,7 +125,7 @@ def run_job(settings: Settings, job: tuple) -> list:
 
     def model(v):
         """Make one counted run and return the whitened residual."""
-        return sq2 * c.raw(v)[:P.n_y]
+        return sq2 * c.raw(v)[: P.n_y]
 
     log, rmse, runs_at = TargetLog(S.targets, P.n), [], []
     with np.errstate(all="ignore"), warnings.catch_warnings():
@@ -125,8 +135,9 @@ def run_job(settings: Settings, job: tuple) -> list:
         emu, v = make_emulator(name, P, S.window), np.zeros(P.n)
         for _ in range(S.max_rounds):
             emu.fit(X, R)
-            v_new = minimise_emulated(emu, [np.zeros(P.n), v], inner, P.n,
-                                      adam_steps=S.adam_steps, adam_lr=S.adam_lr)
+            v_new = minimise_emulated(
+                emu, [np.zeros(P.n), v], inner, P.n, adam_steps=S.adam_steps, adam_lr=S.adam_lr
+            )
             if not np.all(np.isfinite(v_new)):
                 v_new = v + S.sigma_local * np.random.normal(0, 1, size=P.n)
             v = v_new
@@ -140,8 +151,14 @@ def run_job(settings: Settings, job: tuple) -> list:
             if m:
                 Xn = v + S.sigma_local * np.random.normal(0, 1, size=(m, P.n))
                 X, R = np.r_[X, Xn], np.r_[R, np.array([model(x) for x in Xn])]
-    rec = dict(hit_runs=log.runs, hit_phi=log.phi, total_runs=c.runs, rmse=np.array(rmse),
-               runs_at=np.array(runs_at), phi_end=P.to_phi(v))
+    rec = dict(
+        hit_runs=log.runs,
+        hit_phi=log.phi,
+        total_runs=c.runs,
+        rmse=np.array(rmse),
+        runs_at=np.array(runs_at),
+        phi_end=P.to_phi(v),
+    )
     return [(prob, (name, n0, m, inner, seed), rec)]
 
 
@@ -164,8 +181,9 @@ def summarise(settings: Settings, results: dict, prob: str, cfg: tuple, target: 
     return out
 
 
-def best(settings: Settings, results: dict, prob: str, emulator: str, target: float,
-         inner: str = "gn") -> dict | None:
+def best(
+    settings: Settings, results: dict, prob: str, emulator: str, target: float, inner: str = "gn"
+) -> dict | None:
     """Return the summary of an emulator at its tuned setting.
 
     Args:
@@ -180,8 +198,11 @@ def best(settings: Settings, results: dict, prob: str, emulator: str, target: fl
         The summary of the setting the tuning rule prefers, or ``None`` if
         the emulator was not run on that problem.
     """
-    cands = [summarise(settings, results, prob, cfg, target) for cfg in settings.configs[prob]
-             if cfg[0] == emulator and cfg[3] == inner]
+    cands = [
+        summarise(settings, results, prob, cfg, target)
+        for cfg in settings.configs[prob]
+        if cfg[0] == emulator and cfg[3] == inner
+    ]
     return pick_best(cands, settings.reliable)
 
 
@@ -209,15 +230,35 @@ def write_tables(settings: Settings, results: dict) -> None:
         results: The experiment's results.
     """
     S = settings
-    head = ("problem", "emulator", "inner_optimiser", "target_rmse", "n0", "extra_runs_per_round",
-            "success_pct", "mean_runs", "p05_runs", "p95_runs", "median_first_check_rmse",
-            "median_rms_err")
+    head = (
+        "problem",
+        "emulator",
+        "inner_optimiser",
+        "target_rmse",
+        "n0",
+        "extra_runs_per_round",
+        "success_pct",
+        "mean_runs",
+        "p05_runs",
+        "p95_runs",
+        "median_first_check_rmse",
+        "median_rms_err",
+    )
 
     def row(prob, d, t):
         """Format the row of one setting."""
         e, n0, m, inner = d["cfg"]
-        return (prob, e, inner, t, n0, m, *common.run_stats(d), f"{np.median(d['first']):.2f}",
-                f"{np.nanmedian(d['err']):.2f}")
+        return (
+            prob,
+            e,
+            inner,
+            t,
+            n0,
+            m,
+            *common.run_stats(d),
+            f"{np.median(d['first']):.2f}",
+            f"{np.nanmedian(d['err']):.2f}",
+        )
 
     rows, full = [head], [head]
     for prob in S.problems:
@@ -237,9 +278,11 @@ def write_tables(settings: Settings, results: dict) -> None:
             if cfg[3] == "adam":
                 a = summarise(S, results, prob, cfg, 1.0)
                 g = summarise(S, results, prob, (*cfg[:3], "gn"), 1.0)
-                print(f"  {prob:5s} {cfg[0]:9s} n0={cfg[1]:<3d} Adam: {a['runs'].mean():.0f} runs, "
-                      f"{100 * a['ok'].mean():.0f}%   Gauss-Newton: {g['runs'].mean():.0f} runs, "
-                      f"{100 * g['ok'].mean():.0f}%")
+                print(
+                    f"  {prob:5s} {cfg[0]:9s} n0={cfg[1]:<3d} Adam: {a['runs'].mean():.0f} runs, "
+                    f"{100 * a['ok'].mean():.0f}%   Gauss-Newton: {g['runs'].mean():.0f} runs, "
+                    f"{100 * g['ok'].mean():.0f}%"
+                )
     print(f"(every setting: {path})")
 
 

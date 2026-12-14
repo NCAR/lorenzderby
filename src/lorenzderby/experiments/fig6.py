@@ -55,8 +55,11 @@ from lorenzderby.tuning import TargetLog, rank_key
 
 NAME = "fig6"
 PROBLEM = "grid"
-KEY_FIELDS = {"eki": ("method", "ensemble_size", "seed"), "lm": ("seed",),
-              "grad": ("optimizer", "learning_rate", "directions", "seed")}
+KEY_FIELDS = {
+    "eki": ("method", "ensemble_size", "seed"),
+    "lm": ("seed",),
+    "grad": ("optimizer", "learning_rate", "directions", "seed"),
+}
 CHUNKSIZE = 1
 EXACT = "exact"
 
@@ -138,8 +141,14 @@ class Settings(BaseSettings):
         Returns:
             The optimizer.
         """
-        return Optimizer(name, lr, weight_decay=self.weight_decay, momentum=self.momentum,
-                         betas=self.adam_betas, eps=self.adam_eps)
+        return Optimizer(
+            name,
+            lr,
+            weight_decay=self.weight_decay,
+            momentum=self.momentum,
+            betas=self.adam_betas,
+            eps=self.adam_eps,
+        )
 
 
 # --------------------------------------------------------------------------
@@ -201,8 +210,13 @@ def eki_job(settings: Settings, method: str, seed: int) -> list:
     """
     P, eka = get_problem(PROBLEM), reference.load().eka
     np.random.seed(seed)
-    kw = dict(min_rmse=min(settings.targets), method="rmse", tol_x=1e-4, tol_f=1e-4,
-              max_iter=settings.max_iter)
+    kw = dict(
+        min_rmse=min(settings.targets),
+        method="rmse",
+        tol_x=1e-4,
+        tol_f=1e-4,
+        max_iter=settings.max_iter,
+    )
     out = []
     with contextlib.redirect_stdout(io.StringIO()), np.errstate(all="ignore"):
         for ne in settings.ensemble_sizes[method]:
@@ -213,8 +227,16 @@ def eki_job(settings: Settings, method: str, seed: int) -> list:
                     est = u[:, 0]
                 else:
                     fn = {"TEKI": eka.TEKI, "ETKI": eka.ETKI, "IEKF": eka.IEKF}[method]
-                    u, _, _ = fn(rec, np.random.normal(0, 1, size=(P.n, ne)), P.args, P.y, P.R,
-                                 P.mu, P.B, **kw)
+                    u, _, _ = fn(
+                        rec,
+                        np.random.normal(0, 1, size=(P.n, ne)),
+                        P.args,
+                        P.y,
+                        P.R,
+                        P.mu,
+                        P.B,
+                        **kw,
+                    )
                     est = u.mean(1)
             except (np.linalg.LinAlgError, ValueError):
                 est = np.full(P.n, np.nan)
@@ -237,10 +259,20 @@ def lm_job(settings: Settings, seed: int) -> list:
     P = get_problem(PROBLEM)
     np.random.seed(seed)
     u = np.random.normal(0, 1, size=P.n)
-    sol = least_squares(P.residual, u, args=(*P.args, P.y, P.r_sqrt_inv, P.mu, P.b_sqrt),
-                        method="lm", xtol=1e-8, ftol=1e-8)
-    rec = dict(phi=P.to_phi(sol.x), nfev=int(sol.nfev), rmse=float(P.rmse(sol.x)),
-               moved=float(np.linalg.norm(sol.x - u) / np.linalg.norm(u)))
+    sol = least_squares(
+        P.residual,
+        u,
+        args=(*P.args, P.y, P.r_sqrt_inv, P.mu, P.b_sqrt),
+        method="lm",
+        xtol=1e-8,
+        ftol=1e-8,
+    )
+    rec = dict(
+        phi=P.to_phi(sol.x),
+        nfev=int(sol.nfev),
+        rmse=float(P.rmse(sol.x)),
+        moved=float(np.linalg.norm(sol.x - u) / np.linalg.norm(u)),
+    )
     return [("lm", (seed,), rec)]
 
 
@@ -265,13 +297,16 @@ def grad_job(settings: Settings, name: str, lr: float, k, seed: int) -> list:
     """
     P = get_problem(PROBLEM)
     np.random.seed(seed)
-    v = np.random.normal(0, 1, size=P.n)           # one prior draw, as for LM
+    v = np.random.normal(0, 1, size=P.n)  # one prior draw, as for LM
     opt = settings.optimizer(name, lr)
     hist, log, diverged = [], TargetLog(settings.targets, P.n), False
     with np.errstate(all="ignore"):
         for _ in range(settings.max_iter):
-            g = (adjoint.misfit_gradient(P, v) if k == EXACT
-                 else random_direction_gradient(P.misfit, v, settings.h_fd, k))
+            g = (
+                adjoint.misfit_gradient(P, v)
+                if k == EXACT
+                else random_direction_gradient(P.misfit, v, settings.h_fd, k)
+            )
             v = opt.step(v, g)
             if not np.all(np.isfinite(v)) or np.abs(v).max() > settings.v_bound:
                 diverged = True
@@ -299,8 +334,7 @@ def jobs(settings: Settings) -> list[tuple]:
     out = [("eki", m, s) for m in S.eki_methods for s in seeds]
     out += [("lm", s) for s in seeds]
     for name in S.grad_methods:
-        out += [("grad", name, lr, k, s) for lr in S.lr_grid[name] for k in S.k_grid
-                for s in seeds]
+        out += [("grad", name, lr, k, s) for lr in S.lr_grid[name] for k in S.k_grid for s in seeds]
     for name in S.exact_methods:
         out += [("grad", name, lr, EXACT, s) for lr in S.lr_grid[name] for s in seeds]
     return out
@@ -378,18 +412,25 @@ def summarise_eki(settings: Settings, results: dict) -> dict:
                 recs = [results["eki"][(m, ne, s)] for s in S.seeds]
                 hits = [iters_to(S, r["rmse"], t) for r in recs]
                 iters = np.array([h[0] for h in hits], float)
-                cand = dict(ne=int(ne), per_iter=int(ne), iters=iters, runs=iters * ne,
-                            ok=np.array([h[1] for h in hits]), setting=f"ne={ne}",
-                            hist=[r["rmse"] for r in recs],
-                            phi=np.array([r["phi"] for r in recs]))
+                cand = dict(
+                    ne=int(ne),
+                    per_iter=int(ne),
+                    iters=iters,
+                    runs=iters * ne,
+                    ok=np.array([h[1] for h in hits]),
+                    setting=f"ne={ne}",
+                    hist=[r["rmse"] for r in recs],
+                    phi=np.array([r["phi"] for r in recs]),
+                )
                 if best is None or rank_key(cand, S.reliable) < rank_key(best, S.reliable):
                     best = cand
             out[(m, t)] = best
     return out
 
 
-def scan_eki(settings: Settings, results: dict, method: str, target: float,
-             count_check_run: bool = False) -> list[tuple[int, float, float]]:
+def scan_eki(
+    settings: Settings, results: dict, method: str, target: float, count_check_run: bool = False
+) -> list[tuple[int, float, float]]:
     """Summarise an ensemble method at every ensemble size that was scanned.
 
     Args:
@@ -406,8 +447,10 @@ def scan_eki(settings: Settings, results: dict, method: str, target: float,
     """
     out = []
     for ne in settings.ensemble_sizes[method]:
-        hits = [iters_to(settings, results["eki"][(method, ne, s)]["rmse"], target)
-                for s in settings.seeds]
+        hits = [
+            iters_to(settings, results["eki"][(method, ne, s)]["rmse"], target)
+            for s in settings.seeds
+        ]
         iters = np.array([h[0] for h in hits], float)
         per_iter = ne + 1 if count_check_run else ne
         out.append((int(ne), np.mean([h[1] for h in hits]), (iters * per_iter).mean()))
@@ -440,12 +483,20 @@ def summarise_grad(settings: Settings, results: dict, names, ks) -> dict:
                     hits = [iters_to(S, r["rmse"], t) for r in recs]
                     iters = np.array([h[0] for h in hits], float)
                     per_iter = S.exact_cost if k == EXACT else 2 * k
-                    cand = dict(lr=lr, k=k, per_iter=per_iter, iters=iters,
-                                runs=iters * per_iter, ok=np.array([h[1] for h in hits]),
-                                setting=f"lr={lr:g} k={k}", hist=[r["rmse"] for r in recs],
-                                diverged=np.array([r["diverged"] for r in recs]),
-                                phi=np.array([r["hit_phi"][ti] if r["hit"][ti] else r["last"]
-                                              for r in recs]))
+                    cand = dict(
+                        lr=lr,
+                        k=k,
+                        per_iter=per_iter,
+                        iters=iters,
+                        runs=iters * per_iter,
+                        ok=np.array([h[1] for h in hits]),
+                        setting=f"lr={lr:g} k={k}",
+                        hist=[r["rmse"] for r in recs],
+                        diverged=np.array([r["diverged"] for r in recs]),
+                        phi=np.array(
+                            [r["hit_phi"][ti] if r["hit"][ti] else r["last"] for r in recs]
+                        ),
+                    )
                     if best is None or rank_key(cand, S.reliable) < rank_key(best, S.reliable):
                         best = cand
             out[(name, t)] = best
@@ -463,8 +514,10 @@ def summaries(settings: Settings, results: dict) -> dict:
         ``{(method, target): summary}`` for the ensemble methods and for the
         SGD-style optimizers with random-direction gradients.
     """
-    return {**summarise_eki(settings, results),
-            **summarise_grad(settings, results, settings.grad_methods, settings.k_grid)}
+    return {
+        **summarise_eki(settings, results),
+        **summarise_grad(settings, results, settings.grad_methods, settings.k_grid),
+    }
 
 
 def write_tables(settings: Settings, results: dict) -> None:
@@ -478,19 +531,42 @@ def write_tables(settings: Settings, results: dict) -> None:
     eki = summarise_eki(S, results)
     grad = summarise_grad(S, results, S.grad_methods, S.k_grid)
     exact = summarise_grad(S, results, S.exact_methods, (EXACT,))
-    rows = [("method", "gradient", "target_rmse", "tuned_setting", "runs_per_iter",
-             "mean_runs", "p05_runs", "p95_runs", "mean_iters", "success_pct",
-             "median_forcing_rms_err")]
+    rows = [
+        (
+            "method",
+            "gradient",
+            "target_rmse",
+            "tuned_setting",
+            "runs_per_iter",
+            "mean_runs",
+            "p05_runs",
+            "p95_runs",
+            "mean_iters",
+            "success_pct",
+            "median_forcing_rms_err",
+        )
+    ]
 
     def add(label, gradient, t, d):
         """Append the row of one method, gradient source and target."""
         err = P.rms_error(d["phi"])
-        rows.append((label, gradient, t, d["setting"], d["per_iter"],
-                     f"{d['runs'].mean():.0f}", f"{np.percentile(d['runs'], 5):.0f}",
-                     f"{np.percentile(d['runs'], 95):.0f}", f"{d['iters'].mean():.1f}",
-                     f"{100 * d['ok'].mean():.0f}",
-                     f"{np.nanmedian(err):.2f}" if (t == 1.0 or label not in S.eki_methods)
-                     and np.isfinite(err).any() else "-"))
+        rows.append(
+            (
+                label,
+                gradient,
+                t,
+                d["setting"],
+                d["per_iter"],
+                f"{d['runs'].mean():.0f}",
+                f"{np.percentile(d['runs'], 5):.0f}",
+                f"{np.percentile(d['runs'], 95):.0f}",
+                f"{d['iters'].mean():.1f}",
+                f"{100 * d['ok'].mean():.0f}",
+                f"{np.nanmedian(err):.2f}"
+                if (t == 1.0 or label not in S.eki_methods) and np.isfinite(err).any()
+                else "-",
+            )
+        )
 
     lm_rmse = np.array([lm[(s,)]["rmse"] for s in S.seeds])
     nfev = np.array([lm[(s,)]["nfev"] for s in S.seeds], float)
@@ -504,13 +580,27 @@ def write_tables(settings: Settings, results: dict) -> None:
                 add(m, f"random-direction FD h={S.h_fd}", t, grad[(m, t)])
             for m in S.exact_methods:
                 add(m, "exact (adjoint)", t, exact[(m, t)])
-            rows.append(("LM", "FD (scipy default step)", t, "-", "-", f"{nfev.mean():.0f}",
-                         f"{np.percentile(nfev, 5):.0f}", f"{np.percentile(nfev, 95):.0f}", "-",
-                         f"{100 * np.mean(lm_rmse < t):.0f}", f"{np.median(lm_err):.2f}"))
+            rows.append(
+                (
+                    "LM",
+                    "FD (scipy default step)",
+                    t,
+                    "-",
+                    "-",
+                    f"{nfev.mean():.0f}",
+                    f"{np.percentile(nfev, 5):.0f}",
+                    f"{np.percentile(nfev, 95):.0f}",
+                    "-",
+                    f"{100 * np.mean(lm_rmse < t):.0f}",
+                    f"{np.median(lm_err):.2f}",
+                )
+            )
     path = write_csv(S.results_dir / "fig6_summary.csv", rows)
     print_rows(rows)
-    print(f"LM: mean RMSE {lm_rmse.mean():.2f}, mean relative move from start "
-          f"{np.mean([lm[(s,)]['moved'] for s in S.seeds]):.1e}")
+    print(
+        f"LM: mean RMSE {lm_rmse.mean():.2f}, mean relative move from start "
+        f"{np.mean([lm[(s,)]['moved'] for s in S.seeds]):.1e}"
+    )
     print(f"(table saved to {path})")
 
 

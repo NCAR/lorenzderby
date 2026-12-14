@@ -77,8 +77,9 @@ convention = "google"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra -m 'not regression'"
 markers = [
+    "regression: reruns stored optimizer runs and compares bit for bit (same platform only)",
     "reference: needs the Gjini et al. reference code (downloaded from Zenodo on first use)",
     "slow: takes more than a few seconds",
 ]

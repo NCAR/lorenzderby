@@ -1,0 +1,45 @@
+# Ensemble Kalman inversion with localized and symmetry-pooled covariances,
+# on the 40-unknown problem. Run the other seven experiments first: the figure
+# ranks them all.
+#
+#   lorenzderby run configs/eki_speedups.yaml      (about 100 minutes on 14 cores)
+
+experiment: eki_speedups
+
+n_experiments: 100
+targets: [1.0, 1.1, 1.2]
+reliable: 0.9
+max_iterations: 150           # as in the paper's code for this problem
+results_dir: results
+
+phi_bound: 150.0              # |forcing - prior mean| beyond this = diverged
+methods: [TEKI, ETKI, IEKF, UKI]
+
+# Per method and variant: ensemble sizes and taper half-widths (grid points;
+# null = no taper). For UKI the size is the number of sigma points, 2 r + 1.
+# Tapers wider than 10 are not positive semi-definite on a ring of 40.
+# Variants: plain (neither), localized (tapered covariances), local (local
+# analysis, ETKI only), pooled (averaged over grid points), pooled-total
+# (pooled, deviations from the mean over members and grid points).
+grids:
+  TEKI:
+    plain: {sizes: [10, 20, 30, 40, 70, 95], tapers: [null]}
+    localized: {sizes: [8, 10, 12, 15, 20, 25, 30, 40], tapers: [3, 4, 6, 8]}
+    pooled: {sizes: [2, 3, 4, 5, 6, 8, 12], tapers: [null, 4, 8]}
+    pooled-total: {sizes: [1, 2, 3, 4, 5, 6, 8, 12], tapers: [null, 4, 8]}
+  ETKI:
+    plain: {sizes: [20, 30, 40, 50, 60, 70, 80, 95, 120], tapers: [null]}
+    localized: {sizes: [8, 10, 12, 15, 20, 25, 30, 40], tapers: [3, 4, 6, 8, 10]}
+    local: {sizes: [8, 10, 12, 15, 20, 25, 30, 40], tapers: [2, 3, 4, 6, 8, 10]}
+    pooled: {sizes: [2, 3, 4, 5, 6, 8, 12], tapers: [null, 3, 4, 6, 8, 10]}
+    pooled-total: {sizes: [1, 2, 3, 4, 5, 6, 8, 12], tapers: [null, 3, 4, 6, 8, 10]}
+  IEKF:
+    plain: {sizes: [20, 30, 40, 50, 70, 105], tapers: [null]}
+    localized: {sizes: [8, 10, 12, 15, 20, 25, 30], tapers: [4, 6, 8, 10]}
+    pooled: {sizes: [2, 3, 4, 5, 6, 8, 12, 16], tapers: [null, 8]}
+    pooled-total: {sizes: [1, 2, 3, 4, 5, 6, 8, 12, 16], tapers: [null, 8]}
+  UKI:
+    plain: {sizes: [11, 21, 41, 81], tapers: [null]}
+    localized: {sizes: [11, 15, 21, 25, 31, 41], tapers: [4, 6, 8, 10]}
+    pooled: {sizes: [3, 5, 7, 9, 13], tapers: [null, 4, 8, 10]}
+    pooled-total: {sizes: [3, 5, 7, 9, 13], tapers: [null, 4, 8, 10]}

@@ -48,8 +48,12 @@ def _l96_tangent(x, dx):
     n = len(x)
     out = np.zeros(n)
     for k in range(n):
-        out[k] = (-dx[k] + (dx[(k + 1) % n] - dx[k - 2]) * x[k - 1]
-                  + (x[(k + 1) % n] - x[k - 2]) * dx[k - 1] + 1.0)
+        out[k] = (
+            -dx[k]
+            + (dx[(k + 1) % n] - dx[k - 2]) * x[k - 1]
+            + (x[(k + 1) % n] - x[k - 2]) * dx[k - 1]
+            + 1.0
+        )
     return out
 
 
@@ -107,7 +111,7 @@ def misfit_gradient(problem: Problem, v: np.ndarray) -> np.ndarray:
     P = problem
     x_init = P.x0 + P.ic_cov_sqrt @ np.random.normal(0, 1, size=len(P.x0))
     X, D = rk4_tangent(float(P.to_phi(v)[0]), x_init, P.dt, P.t_sim)
-    X, D = X[int(P.spinup / P.dt):], D[int(P.spinup / P.dt):]
+    X, D = X[int(P.spinup / P.dt) :], D[int(P.spinup / P.dt) :]
     mean, std = X.mean(0), X.std(0, ddof=1)
     dmean = D.mean(0)
     dstd = ((X - mean) * (D - dmean)).sum(0) / (len(X) - 1) / std

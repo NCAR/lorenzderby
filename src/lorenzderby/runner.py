@@ -43,10 +43,18 @@ def _work(job: Job) -> Produced:
     return _WORKER["func"](_WORKER["context"], job)
 
 
-def run_jobs(func: Callable[[Any, Job], Produced], context: Any, jobs: Sequence[Job],
-             store: Callable[[Produced], None], *, n_proc: int | None = None, chunksize: int = 1,
-             label: str = "runs", save: Callable[[], None] | None = None,
-             save_every: float = 300.0) -> None:
+def run_jobs(
+    func: Callable[[Any, Job], Produced],
+    context: Any,
+    jobs: Sequence[Job],
+    store: Callable[[Produced], None],
+    *,
+    n_proc: int | None = None,
+    chunksize: int = 1,
+    label: str = "runs",
+    save: Callable[[], None] | None = None,
+    save_every: float = 300.0,
+) -> None:
     """Run jobs on a pool of processes, handing their records to ``store``.
 
     Jobs are shuffled (reproducibly) so that long and short ones are mixed.

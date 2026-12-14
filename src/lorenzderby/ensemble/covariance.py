@@ -42,8 +42,15 @@ def gaspari_cohn(d: np.ndarray, c: float) -> np.ndarray:
     r, out = np.abs(d) / c, np.zeros(np.shape(d))
     a, b = r <= 1, (r > 1) & (r < 2)
     out[a] = -0.25 * r[a] ** 5 + 0.5 * r[a] ** 4 + 0.625 * r[a] ** 3 - 5 / 3 * r[a] ** 2 + 1
-    out[b] = (r[b] ** 5 / 12 - 0.5 * r[b] ** 4 + 0.625 * r[b] ** 3 + 5 / 3 * r[b] ** 2
-              - 5 * r[b] + 4 - 2 / (3 * r[b]))
+    out[b] = (
+        r[b] ** 5 / 12
+        - 0.5 * r[b] ** 4
+        + 0.625 * r[b] ** 3
+        + 5 / 3 * r[b] ** 2
+        - 5 * r[b]
+        + 4
+        - 2 / (3 * r[b])
+    )
     return out
 
 
@@ -101,8 +108,9 @@ def pooled_covariance(A: np.ndarray, dof: float, n: int) -> np.ndarray:
     return c[:, :, lag].transpose(0, 2, 1, 3).reshape(fields * n, fields * n)
 
 
-def structured(D: np.ndarray, weight: float, variant: str, taper: np.ndarray | None, n: int
-               ) -> np.ndarray:
+def structured(
+    D: np.ndarray, weight: float, variant: str, taper: np.ndarray | None, n: int
+) -> np.ndarray:
     """Return the covariance of deviations, pooled and tapered as asked.
 
     Args:
@@ -134,8 +142,9 @@ def about_overall_mean(g: np.ndarray, n: int) -> np.ndarray:
     return g - np.repeat(g.reshape(fields, n, -1).mean((1, 2)), n)[:, None]
 
 
-def ensemble_covariance(g: np.ndarray, variant: str, taper: np.ndarray | None, n: int
-                        ) -> np.ndarray:
+def ensemble_covariance(
+    g: np.ndarray, variant: str, taper: np.ndarray | None, n: int
+) -> np.ndarray:
     """Return the structured sample covariance of an ensemble.
 
     Args:

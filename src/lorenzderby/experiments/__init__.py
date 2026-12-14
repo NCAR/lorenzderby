@@ -29,8 +29,16 @@ from lorenzderby import store
 from lorenzderby.config import load_yaml
 from lorenzderby.runner import run_jobs
 
-EXPERIMENTS = ("fig5", "fig6", "lm_wide_step", "precond_sgd", "emulators", "lbfgs", "shadowing",
-               "eki_speedups")
+EXPERIMENTS = (
+    "fig5",
+    "fig6",
+    "lm_wide_step",
+    "precond_sgd",
+    "emulators",
+    "lbfgs",
+    "shadowing",
+    "eki_speedups",
+)
 
 
 def get_experiment(name: str) -> ModuleType:
@@ -120,9 +128,15 @@ def _settings_cache(module: ModuleType, raw: dict) -> Any:
     return _SETTINGS[module.NAME]
 
 
-def run_experiment(config: Path | str | dict, *, n_proc: int | None = None, run: bool = True,
-                   rerun: bool = False, tables: bool = True, figure: bool = True
-                   ) -> store.Results:
+def run_experiment(
+    config: Path | str | dict,
+    *,
+    n_proc: int | None = None,
+    run: bool = True,
+    rerun: bool = False,
+    tables: bool = True,
+    figure: bool = True,
+) -> store.Results:
     """Run an experiment: the optimizer runs, then its tables and figure.
 
     Runs whose records are already in the results archive are not repeated, so
@@ -161,9 +175,16 @@ def run_experiment(config: Path | str | dict, *, n_proc: int | None = None, run:
         if hasattr(module, "prepare"):
             module.prepare(settings)
         todo = [job for job in module.jobs(settings) if not module.job_done(settings, job, results)]
-        run_jobs(_run_job, (module.NAME, settings.raw), todo, keep, n_proc=n_proc,
-                 chunksize=getattr(module, "CHUNKSIZE", 1), label=f"{module.NAME} runs",
-                 save=save)
+        run_jobs(
+            _run_job,
+            (module.NAME, settings.raw),
+            todo,
+            keep,
+            n_proc=n_proc,
+            chunksize=getattr(module, "CHUNKSIZE", 1),
+            label=f"{module.NAME} runs",
+            save=save,
+        )
         if todo or not path.exists():
             save()
     if tables:
